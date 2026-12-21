@@ -30,7 +30,7 @@ async def main():
         await pg.goto(INDEX+'#llm'); await pg.wait_for_timeout(600); await pg.mouse.move(5,5)
         # ---------- LLM: makers ----------
         mk=await E("MK.map(x=>x[0])"); print('makers',mk)
-        need(mk==['Qwen','Llama','Gemma','gpt-oss','DeepSeek','Mistral','Kimi','Other'],f'makers {mk}')
+        need(mk==['Qwen','Llama','Gemma','gpt-oss','DeepSeek','Mistral','Kimi','Phi','Other'],f'makers {mk}')
         need(await E("makerOf('Devstral Small 2 24B')==='Mistral'&&makerOf('Kimi K2 Thinking 1T')==='Kimi'&&makerOf('Phi-4 14B')==='Phi'&&makerOf('9B model, Q4')==='Other'"),'maker read from the name')
         need(await E("MK.reduce((a,x)=>a+x[1].length,0)===MODELS.length"),'every model under one maker')
         need(await E("document.querySelectorAll('.mkg:not([hidden])').length")==0,'model lists should start closed')

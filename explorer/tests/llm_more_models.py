@@ -8,9 +8,9 @@ INDEX=(HERE.parent/'index.html').as_uri()
 CHROME=os.environ.get('CHROME','/usr/bin/google-chrome')
 from playwright.async_api import async_playwright
 # model -> (chips, size chip, lower bound on GB streamed per token, as in llm6.py)
-MODELS={'Qwen3.5 0.8B (oMLX)':(16,'XS',0.4),'Qwen3.5 2B (oMLX)':(18,'S',1.0),'Qwen3.5 4B (oMLX)':(19,'S',2.2),'Qwen3.5 9B 4-bit (oMLX)':(20,'M',4.4),
+MODELS={'Qwen3.5 0.8B (oMLX)':(16,'XS',0.4),'Qwen3.5 2B (oMLX)':(18,'S',1.0),'Qwen3.5 4B (oMLX)':(20,'S',2.2),'Qwen3.5 9B 4-bit (oMLX)':(20,'M',4.4),
  'Qwen3.8 9B (oMLX)':(13,'M',4.4),'Gemma 3 1B (oMLX)':(8,'XS',0.55),'Gemma 3 4B (oMLX)':(19,'S',2.2),'Gemma 3n E4B (oMLX)':(10,'S',2.0),
- 'Gemma 4 E4B (oMLX)':(19,'S',2.0),'Gemma 4 E2B (oMLX)':(18,'S',1.0),'Gemma 4 12B (oMLX)':(20,'L',6.0)}
+ 'Gemma 4 E4B (oMLX)':(19,'S',2.0),'Gemma 4 E2B (oMLX)':(19,'S',1.0),'Gemma 4 12B (oMLX)':(20,'L',6.0)}
 BW={'M1':68,'M1 Pro':200,'M1 Max':400,'M1 Ultra':800,'M2':100,'M2 Pro':200,'M2 Max':400,'M2 Ultra':800,'M3':100,'M3 Pro':150,'M3 Max':400,'M3 Ultra':819,
     'M4':120,'M4 Pro':273,'M4 Max':546,'M5':153,'M5 Pro':307,'M5 Max':614,'M5 Ultra':1228}   # the larger GPU bin's bandwidth: a looser bound than llm6.py's
 async def main():
