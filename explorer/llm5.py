@@ -1,6 +1,6 @@
 """-> data15.json  Mid-size (12 to 50B) LLM sets, from omlx_mid_rows.json (each set with its source URL and notes):
 oMLX Community Benchmarks (MLX 4-bit, 1k-token context) for gpt-oss 20B, Qwen3 14B and Qwen3.5 27B on every chip, and
-eighteen other oMLX mid-size sets with eight chips or more (kept out of the every-model view, as llm4.py does for the Qwen
+nineteen other oMLX mid-size sets (Qwen4 35B-A3B added 2026-12-21) with eight chips or more (kept out of the every-model view, as llm4.py does for the Qwen
 small sets); the llama.cpp gpt-oss guide thread (#15396, llama-bench tg128) on seven chips; and three wall readings:
 Jeff Geerling's M3 Ultra Qwen3 32B and Llama 2 13B runs (227 W peak) and an M4 Pro Mac mini running Qwen3 32B at ~40 W.
 Speed-only rows reuse the chip's Llama 2 7B decode-power estimate widened by 10%, exactly as llm4.py does."""
@@ -30,6 +30,7 @@ SETS={'gpt-oss 20B (21B total / 3.6B active MoE)':('gpt-oss 20B (oMLX)','omlx','
  'Qwen3-Coder 30B-A3B Instruct (MoE)':('Qwen3-Coder 30B-A3B (oMLX)','omlxl','omlx_q3c_30a3',f'This is {MOE} (about 3B active).'),
  'Qwen3.5 35B-A3B (MoE)':('Qwen3.5 35B-A3B 4-bit (oMLX)','omlxl','omlx_q35_35a3',f'This is {MOE} (about 3B active).'),
  'Qwen3.6 35B-A3B (MoE)':('Qwen3.6 35B-A3B (oMLX)','omlxl','omlx_q36_35a3',f'This is {MOE} (about 3B active).'),
+ 'Qwen4 35B-A3B (MoE)':('Qwen4 35B-A3B (oMLX)','omlxl','omlx_q4_35a3',f'This is {MOE} (about 3B active).'),
  'Qwen3.6 27B':('Qwen3.6 27B (oMLX)','omlxl','omlx_q36_27',''),
  'Qwen3.8 27B':('Qwen3.8 27B (oMLX)','omlxl','omlx_q38_27',''),
  'Gemma 4 31B it':('Gemma 4 31B (oMLX)','omlxl','omlx_g4_31',''),
