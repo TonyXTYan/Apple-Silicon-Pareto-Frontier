@@ -30,8 +30,8 @@ async def main():
         await pg.goto(INDEX+'#llm'); await pg.wait_for_timeout(600); await pg.mouse.move(5,5)
         # ---------- LLM: makers ----------
         mk=await E("MK.map(x=>x[0])"); print('makers',mk)
-        need(mk==['Qwen','Llama','Gemma','gpt-oss','DeepSeek','Mistral','Kimi','Phi','Other'],f'makers {mk}')
-        need(await E("makerOf('Devstral Small 2 24B')==='Mistral'&&makerOf('Kimi K2 Thinking 1T')==='Kimi'&&makerOf('Phi-4 14B')==='Phi'&&makerOf('9B model, Q4')==='Other'"),'maker read from the name')
+        need(mk==['Qwen','Llama','Gemma','gpt-oss','DeepSeek','Mistral','Kimi','Phi','Muse','Nemotron','Granite','LFM','SmolLM','Ornith','Inkling','Other'],f'makers {mk}')
+        need(await E("makerOf('Devstral Small 2 24B')==='Mistral'&&makerOf('Kimi K2 Thinking 1T')==='Kimi'&&makerOf('Phi-4 14B')==='Phi'&&makerOf('Ministral 3 8B')==='Mistral'&&makerOf('Muse-Glimmer 30B')==='Muse'&&makerOf('Nemotron 3 Nano 30B-A3B')==='Nemotron'&&makerOf('Granite 4.1 8B')==='Granite'&&makerOf('LFM3 1.7B')==='LFM'&&makerOf('SmolLM3 3B')==='SmolLM'&&makerOf('Ornith 1.5 9B')==='Ornith'&&makerOf('Inkling 2 Mini 26B-A3B')==='Inkling'&&makerOf('9B model, Q4')==='Other'"),'maker read from the name')
         need(await E("MK.reduce((a,x)=>a+x[1].length,0)===MODELS.length"),'every model under one maker')
         need(await E("document.querySelectorAll('.mkg:not([hidden])').length")==0,'model lists should start closed')
         n0=await E("S.pts.length"); print('every model',n0)
