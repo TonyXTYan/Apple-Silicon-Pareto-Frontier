@@ -395,7 +395,7 @@ td .dot{display:inline-block;vertical-align:-3px;margin-right:7px}
     <div class="pdg" role="radiogroup" aria-label="Text size"><span>Text size</span><button type="button" class="chip seg" role="radio" data-zoom="0.9">Small</button><button type="button" class="chip seg" role="radio" data-zoom="1">Medium</button><button type="button" class="chip seg" role="radio" data-zoom="1.15">Large</button><button type="button" class="chip seg" role="radio" data-zoom="1.3">Larger</button></div>
     <div class="pdg" role="radiogroup" aria-label="Typeface"><span>Typeface</span><button type="button" class="chip seg" role="radio" data-font="archivo">Archivo</button><button type="button" class="chip seg" role="radio" data-font="system">System</button><button type="button" class="chip seg" role="radio" data-font="atkinson">Atkinson Hyperlegible</button><button type="button" class="chip seg" role="radio" data-font="serif">Serif</button><button type="button" class="chip seg" role="radio" data-font="compact">Compact</button><button type="button" class="chip seg" role="radio" data-font="mono">Monospace</button></div>
   </div></details></div>
-  <p class="deck">How much computing each Mac gets out of a joule taken from the wall, across eight kinds of work, with Intel, AMD, Qualcomm, NVIDIA and Ampere machines, servers included, for comparison. <span class="deck-more">Measured points use published whole-system power, not chip power; any chip can be the baseline.</span></p>
+  <p class="deck">How much computing each Mac gets out of a joule taken from the wall, across eight kinds of work, with Intel, AMD, Qualcomm, NVIDIA and Ampere machines, servers included, for comparison. <span class="deck-more">Measured points use published whole-system power, not chip power; any chip can be the baseline.</span> <span class="deck-more">Most LLM speeds are crowd-sourced runs from the <a href="https://omlx.ai/benchmarks">oMLX Community Benchmarks</a>; every source is credited <a href="#credits">below</a>.</span></p>
 </header>
 
 <div class="tabs" role="tablist" aria-label="Workload" id="tabs"></div>
@@ -521,6 +521,23 @@ td .dot{display:inline-block;vertical-align:-3px;margin-right:7px}
     <li><b>iMacs</b> are excluded because their wall power includes the built-in display.</li>
     <li><b>Hollow points</b> were measured with Cinebench R23 and converted to Cinebench 2024 units through the M4 Mac mini, which was measured in both. Five machines scored in both put the conversion error at about <span id="st1"></span>% for all-core and <span id="st2"></span>% for single-thread work.</li>
     <li><b>Error bars on measured points</b> span the 1st percentile to the maximum of instantaneous wall power during the run, so they overstate the uncertainty of the average.</li>
+  </ul>
+  </div>
+</details>
+<details id="credits">
+  <summary><h2 class="sumh">Sources and credits <small>whose measurements this page is built on</small></h2></summary>
+  <div class="inner">
+  <p class="cred-note">This page only collects and combines other people's measurements. Each point's readout links its exact source; the main ones are below, with thanks.</p>
+  <ul class="gaps">
+    <li><b><a href="https://omlx.ai/benchmarks">oMLX Community Benchmarks</a></b>: most LLM points (<span id="crOmlx"></span> points). These are runs uploaded by users of <a href="https://github.com/jundot/omlx">oMLX</a>, the open-source (Apache 2.0) MLX inference server for macOS by jundot. The page takes per-chip medians of plain 4-bit builds. oMLX reports speed only, so the power, and therefore every joule figure, is estimated here, not by oMLX. Thanks to everyone who uploads runs.</li>
+    <li><b><a href="https://www.notebookcheck.net/">Notebookcheck</a></b>: most measured wall power (Cinebench, Cyberpunk 2077 and other games) and many scores, for Macs and comparison laptops.</li>
+    <li><b>Jeff Geerling</b>: metered HPL and LLM runs from <a href="https://github.com/geerlingguy/top500-benchmark">top500-benchmark</a> and <a href="https://github.com/geerlingguy/ai-benchmarks">ai-benchmarks</a>, and the Mac Studio cluster tests.</li>
+    <li><b><a href="https://opendata.blender.org/">Blender Open Data</a></b> (Blender Foundation): render-speed medians for Blender.</li>
+    <li><b>llama.cpp community</b>: the <a href="https://github.com/ggml-org/llama.cpp/discussions/4167">Apple Silicon performance thread</a>, the <a href="https://github.com/ggml-org/llama.cpp/discussions/15396">gpt-oss guide</a> and other scoreboards, plus <a href="https://github.com/XiongjieDai/GPU-Benchmarks-on-LLM-Inference">XiongjieDai's GPU benchmarks</a>.</li>
+    <li><b><a href="https://www.spec.org/power_ssj2008/">SPECpower_ssj2008</a></b> results for servers. SPEC&reg; and SPECpower_ssj&reg; are registered trademarks of the Standard Performance Evaluation Corporation; results are as published at spec.org.</li>
+    <li><b><a href="https://www.top500.org/lists/green500/">Green500</a></b> for HPL efficiency of server systems.</li>
+    <li><b>Apple</b>: power-consumption support pages, Product Environmental Reports and tech specs; <b>ENERGY STAR</b> for one laptop record.</li>
+    <li><b>Also</b>: KitGuru, LMSYS, Digital Trends, The Eclectic Light Company, Julia Discourse users, Hubner et al. (arXiv 2502.05317), MindStudio, terminalbytes, outlier.host, Groundy, Ante Kapetanovic, archy.net, StorageReview, Frandroid, GearLive and llm-tracker.info, each linked from the points that use them.</li>
   </ul>
   </div>
 </details>
@@ -1436,7 +1453,7 @@ function syncSizes(){const all7=new Set(SIZES.map(z=>z[0])),keep=S.lsize;S.lsize
   document.querySelectorAll('#lsizew [data-size]:not([data-size=all])').forEach(b=>{const z=b.dataset.size;b.setAttribute('aria-pressed',S.lsize.has(z));b.disabled=!n[z];b.setAttribute('aria-label',z+', '+(SIZES.find(x=>x[0]===z)[3])+', '+(n[z]||0)+' points')})}
 $('ffit').addEventListener('change',e=>{S.ffit=e.target.value;if(!S.front){S.front=true;$('front').checked=true}render();readout()});
 $('est').addEventListener('change',e=>{S.est=e.target.checked;syncBaseSel();all()});
-$('st1').textContent=DATA.stitch.all;$('st2').textContent=DATA.stitch.one;
+document.querySelectorAll('a[href="#credits"]').forEach(a=>a.addEventListener('click',()=>{const d=$('credits');if(d)d.open=true;}));{const cr=$('crOmlx');if(cr)cr.textContent=DATA.rows.concat(DATA.est).filter(r=>/^omlx_/.test(r.src||'')).length;}$('st1').textContent=DATA.stitch.all;$('st2').textContent=DATA.stitch.one;
 /* old links to the separate Blender tabs open the Blender tab on that device; #blas (the old Numerical libraries tab) opens Linear algebra on its default GEMM set */
 function fromHash(){const k=location.hash.slice(1);if(k==='blas'){S.lset='julia-sgemm';return 'hpl'}if(k==='hpl')S.lset='hpl';if(WL[k]&&WL[k].notab){S.ldev=k;return 'blender'}return WL[k]?k:null}
 window.addEventListener('hashchange',()=>{const k=fromHash();if(k&&k!==S.w){S.anim=true;S.w=k;autoBase();all()}});

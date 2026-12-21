@@ -4,6 +4,19 @@ An interactive, single-file page that compares how much computing each Apple Sil
 
 **Live page:** https://tonyxtyan.github.io/Apple-Silicon-Pareto-Frontier/
 
+## Sources and credits
+
+This project only collects and combines other people's measurements; every point links its exact source in the page's readout, and the page has a "Sources and credits" section. With thanks to:
+
+- **[oMLX Community Benchmarks](https://omlx.ai/benchmarks):** most of the LLM points are per-chip medians of runs uploaded by users of [oMLX](https://github.com/jundot/omlx), the open-source (Apache 2.0) MLX inference server for macOS by jundot. oMLX reports speed only; all power and joule figures for these points are estimated by this project, not by oMLX.
+- **[Notebookcheck](https://www.notebookcheck.net/):** most measured wall power (Cinebench, Cyberpunk 2077 and other games) and many scores.
+- **Jeff Geerling:** metered HPL and LLM runs ([top500-benchmark](https://github.com/geerlingguy/top500-benchmark), [ai-benchmarks](https://github.com/geerlingguy/ai-benchmarks)).
+- **[Blender Open Data](https://opendata.blender.org/)** (Blender Foundation): Blender render-speed medians.
+- **llama.cpp community** scoreboards ([Apple Silicon thread](https://github.com/ggml-org/llama.cpp/discussions/4167), [gpt-oss guide](https://github.com/ggml-org/llama.cpp/discussions/15396) and others) and [XiongjieDai's GPU benchmarks](https://github.com/XiongjieDai/GPU-Benchmarks-on-LLM-Inference).
+- **[SPECpower_ssj2008](https://www.spec.org/power_ssj2008/)** results. SPEC® and SPECpower_ssj® are registered trademarks of the Standard Performance Evaluation Corporation.
+- **[Green500](https://www.top500.org/lists/green500/)**, **Apple** (power-consumption support pages, Product Environmental Reports, tech specs) and **ENERGY STAR**.
+- Also KitGuru, LMSYS, Digital Trends, The Eclectic Light Company, Julia Discourse users, Hubner et al. (arXiv 2502.05317), MindStudio, terminalbytes, outlier.host, Groundy, Ante Kapetanovic, archy.net, StorageReview, Frandroid, GearLive and llm-tracker.info.
+
 ## Layout
 
 ```
