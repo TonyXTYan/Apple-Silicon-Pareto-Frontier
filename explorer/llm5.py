@@ -43,13 +43,23 @@ SETS={'gpt-oss 20B (21B total / 3.6B active MoE)':('gpt-oss 20B (oMLX)','omlx','
  'Nemotron 3 Nano 30B-A3B (MoE)':('Nemotron 3 Nano 30B-A3B (oMLX)','omlxl','omlx_nem3n_30a3',f"NVIDIA's Nemotron 3 Nano 30B-A3B is {MOE} (about 3B active)."),
  'Qwen2.5-Coder 14B Instruct':('Qwen2.5-Coder 14B (oMLX)','omlxl','omlx_q25c_14',''),
  'Inkling 2 Mini (26B MoE, looped)':('Inkling 2 Mini 26B-A3B (oMLX)','omlxl','omlx_ink2m_26',f"Thinking Machines Lab's Inkling 2 Mini is {MOE} (26.4B total, about 3.4B active) that runs its middle layers three times with shared weights, about 5.4B effective active parameters per token."),
+ # over 50B (added 2026-12-21 with the same rules; set omlxl, the size in the name puts them in the XL size chip)
+ 'gpt-oss 120B (117B total / 5.1B active MoE)':('gpt-oss 120B (oMLX)','omlxl','omlx_gpt120',f'gpt-oss 120B is {MOE} (5.1B of 117B), and oMLX runs it as MXFP4 experts with 8-bit other weights.'),
+ 'Llama 3.3 70B Instruct':('Llama 3.3 70B (oMLX)','omlxl','omlx_l33_70','Only chips with enough memory for about 40 GB of 4-bit weights have runs.'),
+ 'DeepSeek-R1-Distill-Llama 70B':('DeepSeek R1 70B (oMLX)','omlxl','omlx_r1_70','DeepSeek-R1-Distill-Llama 70B. Only chips with enough memory for about 40 GB of 4-bit weights have runs.'),
+ 'Qwen3-Next 80B-A3B Instruct (MoE)':('Qwen3-Next 80B-A3B (oMLX)','omlxl','omlx_q3n_80a3',f'This is {MOE} (about 3B active of 80B).'),
+ 'Qwen3-Coder-Next 80B-A3B (MoE)':('Qwen3-Coder-Next 80B-A3B (oMLX)','omlxl','omlx_q3cn_80a3',f'This is {MOE} (about 3B active of 80B).'),
+ 'Qwen3.8 Flash Next 125B-A6B (MoE)':('Qwen3.8 Flash Next 125B-A6B (oMLX)','omlxl','omlx_q38fn_125a6',f'This is {MOE} (about 6B active of 125B, plus a 51B n-gram embedding table that is looked up rather than streamed); runs with its MTP head switched on were dropped where the detail page was checked, and the bandwidth ceiling catches the rest.'),
  'Qwen3-VL 30B-A3B Instruct (MoE, text decode)':('Qwen3-VL 30B-A3B (oMLX)','omlxl','omlx_q3vl_30a3',f'This is {MOE} (about 3B active), a vision-language model decoding text.')}
 # bins left out by hand: faster than the chip's memory bandwidth can stream the weights (about 17 GB at 4-bit for Gemma 4 31B on
 # the M5's 153 GB/s, so at most about 9 tok/s), which points to speculative decoding the filters missed
 IMPLAUSIBLE={('Gemma 4 31B it','M5'):'16.4 tok/s, about twice what 153 GB/s can stream for 17 GB of weights'}
-def pnote(c,b,P,moe):
+import re
+BIG=re.compile(r' 70B')   # dense models over 50B (llm5.py takes the large sets too since 2026-12-21)
+def pnote(c,b,P,moe,big=False):
     return (f"No power was measured: wall power is this chip's Llama 2 7B decode-power estimate ({P:.0f} W, {b['plo']:g} to {b['phi']:g} W), widened by 10%, as for the small oMLX sets. "
             +("Only the active experts are read per token, so the memory system may be less busy than with the 7B model and the efficiency here is more likely understated than overstated." if moe else
+              "A dense 70B model streams about ten times the bytes per token of the 7B model and keeps the memory system saturated, so the draw should be at least the 7B run's and the efficiency here may be a little overstated." if big else
               "A dense 12 to 32B model streams two to four times the bytes per token of the 7B model while staying memory-bound, so the draw should be close to the 7B run's, if anything a little higher."))
 def cores_note(gc,want):
     if gc is None: return f" The GPU core count was not stated; the power estimate is for the {want}-core GPU."
@@ -81,7 +91,7 @@ for s in O:
         note=(f"Generation speed measured: crowd-sourced oMLX Community Benchmarks (MLX 4-bit), the median of the {n} run{'s' if n>1 else ''} within 0.7 to 1.3 times the median of the {c} {gc}-core GPU bin"
               +(f" ({r['n_runs']} runs in all, plain median {r['tok_s']:g} tok/s)" if r['n_runs']>n else '')+", 1k-token context. "+(extra+' ' if extra else '')+
               "Submissions mix oMLX versions, macOS versions, memory sizes and chassis (oMLX does not record whether it is a MacBook or a desktop), so a bin can sit 10 to 20% off another; "
-              "runs implausibly fast for the chip's memory bandwidth (speculative decoding) were dropped before the median. "+pnote(c,ll[c],ll[c]['p'],moe)+cores_note(gc,want))
+              "runs implausibly fast for the chip's memory bandwidth (speculative decoding) were dropped before the median. "+pnote(c,ll[c],ll[c]['p'],moe,BIG.search(model) is not None)+cores_note(gc,want))
         if others: note+=' Left out: the '+', '.join(f"{v['gpu_cores']}-core GPU bin ({v['tok_s_robust']:g} tok/s, {v['n_robust']} run{'s' if v['n_robust']>1 else ''})" for v in others)+f", because this chip's power estimate is for the {want}-core GPU."
         if sus: note+=' Also left out as implausible for the chip (more than 40% off its tier): the '+', '.join(f"{v['gpu_cores']}-core GPU bin ({v['tok_s_robust']:g} tok/s)" for v in sus)+'.'
         rows.append(speed_row(c,x,n,gc,model,setk,sk,f"oMLX benchmark, {s['quant'].split(' (')[0]}, {gc}-core GPU, 1k-token context, median of {n} run{'s' if n>1 else ''}",note))

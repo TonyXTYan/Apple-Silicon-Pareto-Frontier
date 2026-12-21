@@ -12970,122 +12970,252 @@
   },
   {
    "source_name": "oMLX Community Benchmarks (Performance), Ornith 1.5 9B, MLX 4bit, 1k context",
-   "url": "https://omlx.ai/benchmarks/performance?model=Ornith&context=1024&quantization=4bit",
-   "date": "runs uploaded 2026-10-22 to 2026-12-21; scraped 2026-12-21",
+   "url": "https://omlx.ai/benchmarks/performance?model=Ornith-1.5-9B-MLX-4bit&context=1024&quantization=4bit",
+   "date": "runs uploaded 2026-08-20 to 2026-12-21; scraped 2026-12-21",
    "engine": "oMLX (MLX-based server app; built-in benchmark)",
    "engine_version_or_build": "mixed oMLX versions per run; macOS 15.x-27.x",
    "model": "Ornith 1.5 9B",
    "quant": "MLX 4bit (model-name regex: (mlx-community--|community--|lmstudio-community--|Qwen--|google--|mistralai--|openai--)?Ornith-1\\.5-9B(-MLX-4bit|-4bit)?)",
    "test": "oMLX benchmark: TG (decode) tok/s at 1k-token prompt context, single stream",
-   "notes": "Crowd-sourced; one row per chip+GPU-core bin. tok_s = plain median, tok_s_robust = median of runs within 0.7-1.3x the bin median (recommended; trims both throttled and speculative-decoding outliers); rows with \"suspect\": true deviate >40% from the same-tier bandwidth-scaled median. Detail pages checked for 40 of 59 runs (sample: ~3 runs nearest each bin median + the bin max); excluded 4 run(s) with MTP/DFlash/SpecPrefill/TurboQuant or non-Nominal thermal, and 0 run(s) whose tok/s per GB/s of rated bandwidth exceeded 1.6x the median of the same tier (base/Pro/Max/Ultra) for this model (implausible for plain decode); examples: [('M4 (10c)', '35.0', 'accel Context: Code (Python) | Affine8 KV 8-bit | Lightning MTP'), ('M4 (8c)', '17.5', 'accel Context: Code (Python) | TurboQuant KV 8-bit'), ('M1 (8c)', '12.8', 'accel Context: Code (Python) | TurboQuant KV 4-bit'), ('M4 (10c)', '20.8', 'accel Context: Code (Python) | TurboQuant KV 8-bit | Qwen ANE Prefill')]. Scraped with the name query 'Ornith' (4-bit, 1k context; 800 runs = the newest 800, the page cap), then filtered by the model-name regex. Chassis (MacBook vs desktop) not reported.",
+   "notes": "Crowd-sourced; one row per chip+GPU-core bin. tok_s = plain median, tok_s_robust = median of runs within 0.7-1.3x the bin median (recommended; trims both throttled and speculative-decoding outliers); rows with \"suspect\": true deviate >40% from the same-tier bandwidth-scaled median. Detail pages checked for 90 of 165 runs (sample: ~3 runs nearest each bin median + the bin max); excluded 11 run(s) with MTP/DFlash/SpecPrefill/TurboQuant or non-Nominal thermal, and 0 run(s) whose tok/s per GB/s of rated bandwidth exceeded 1.6x the median of the same tier (base/Pro/Max/Ultra) for this model (implausible for plain decode); examples: [('M4 (10c)', '35.0', 'accel Context: Code (Python) | Affine8 KV 8-bit | Lightning MTP'), ('M4 (8c)', '17.5', 'accel Context: Code (Python) | TurboQuant KV 8-bit'), ('M1 (8c)', '12.8', 'accel Context: Code (Python) | TurboQuant KV 4-bit'), ('M4 (10c)', '20.8', 'accel Context: Code (Python) | TurboQuant KV 8-bit | Qwen ANE Prefill'), ('M5 Pro (16c)', '56.8', 'accel Context: Code (Python) | TurboQuant KV 4-bit | Qwen ANE Prefill'), ('M1 Max (24c)', '46.3', 'accel Context: Code (Python) | TurboQuant KV 4-bit')]. Scraped with the name queries 'Ornith-1.5-9B-MLX-4bit', 'Ornith-1.5-9B-4bit', 'Ornith' (4-bit, 1k context; 169 runs, every run in the database; 0 runs, every run in the database; 800 runs = the newest 800, the page cap), then filtered by the model-name regex. Chassis (MacBook vs desktop) not reported.",
    "rows": [
     {
      "chip": "M1",
      "gpu_cores": 8,
      "device": null,
-     "tok_s": 13.0,
-     "tok_s_robust": 13.0,
-     "n_robust": 2,
+     "tok_s": 12.9,
+     "tok_s_robust": 12.9,
+     "n_robust": 5,
      "tok_s_approx": false,
-     "n_runs": 2,
-     "tok_s_min": 12.8,
+     "n_runs": 5,
+     "tok_s_min": 12.5,
      "tok_s_max": 13.2,
      "example_urls": [
+      "https://omlx.ai/benchmarks/performance/jvbqufae",
       "https://omlx.ai/benchmarks/performance/f4ri754m",
-      "https://omlx.ai/benchmarks/performance/a1fpic3y"
+      "https://omlx.ai/benchmarks/performance/w6hwmi54"
      ],
      "wall_w": null,
-     "power_note": "not measured; median of n=2 community runs (min 12.8, max 13.2); RAM 16 GB; dates 2026-11-29..2026-12-14; oMLX v0.8.4, v0.8.6rc2 (checked subset)"
+     "power_note": "not measured; median of n=5 community runs (min 12.5, max 13.2); RAM 16 GB; dates 2026-08-20..2026-12-14; oMLX v0.6.3rc2, v0.8.4, v0.8.6rc2 (checked subset)"
     },
     {
      "chip": "M1 Max",
      "gpu_cores": 24,
+     "device": null,
+     "tok_s": 52.2,
+     "tok_s_robust": 52.2,
+     "n_robust": 4,
+     "tok_s_approx": false,
+     "n_runs": 4,
+     "tok_s_min": 46.1,
+     "tok_s_max": 56.6,
+     "example_urls": [
+      "https://omlx.ai/benchmarks/performance/lh9zykac",
+      "https://omlx.ai/benchmarks/performance/9ua1zt7t",
+      "https://omlx.ai/benchmarks/performance/hl03cy1b"
+     ],
+     "wall_w": null,
+     "power_note": "not measured; median of n=4 community runs (min 46.1, max 56.6); RAM 32 GB, 64 GB; dates 2026-08-22..2026-11-28; oMLX v0.6.3rc2, v0.7.0rc1, v0.7.3, v0.8.5.dev1 (checked subset)"
+    },
+    {
+     "chip": "M1 Max",
+     "gpu_cores": 32,
      "device": null,
      "tok_s": 56.2,
      "tok_s_robust": 56.2,
      "n_robust": 2,
      "tok_s_approx": false,
      "n_runs": 2,
-     "tok_s_min": 55.9,
-     "tok_s_max": 56.6,
-     "example_urls": [
-      "https://omlx.ai/benchmarks/performance/hl03cy1b",
-      "https://omlx.ai/benchmarks/performance/lh9zykac"
-     ],
-     "wall_w": null,
-     "power_note": "not measured; median of n=2 community runs (min 55.9, max 56.6); RAM 32 GB; dates 2026-11-07..2026-11-28; oMLX v0.7.3, v0.8.5.dev1 (checked subset)"
-    },
-    {
-     "chip": "M1 Max",
-     "gpu_cores": 32,
-     "device": null,
-     "tok_s": 57.2,
-     "tok_s_robust": 57.2,
-     "n_robust": 1,
-     "tok_s_approx": false,
-     "n_runs": 1,
-     "tok_s_min": 57.2,
+     "tok_s_min": 55.2,
      "tok_s_max": 57.2,
      "example_urls": [
-      "https://omlx.ai/benchmarks/performance/hcq4u456"
+      "https://omlx.ai/benchmarks/performance/hcq4u456",
+      "https://omlx.ai/benchmarks/performance/ijgrr3cp"
      ],
      "wall_w": null,
-     "power_note": "not measured; median of n=1 community runs (min 57.2, max 57.2); RAM 32 GB; dates 2026-11-10..2026-11-10; oMLX v0.7.4.dev1 (checked subset)"
+     "power_note": "not measured; median of n=2 community runs (min 55.2, max 57.2); RAM 32 GB; dates 2026-08-25..2026-11-10; oMLX v0.6.3rc3, v0.7.4.dev1 (checked subset)"
+    },
+    {
+     "chip": "M1 Pro",
+     "gpu_cores": 14,
+     "device": null,
+     "tok_s": 29.9,
+     "tok_s_robust": 29.9,
+     "n_robust": 4,
+     "tok_s_approx": false,
+     "n_runs": 4,
+     "tok_s_min": 29.0,
+     "tok_s_max": 30.5,
+     "example_urls": [
+      "https://omlx.ai/benchmarks/performance/41drgvzc",
+      "https://omlx.ai/benchmarks/performance/n8j0kixo",
+      "https://omlx.ai/benchmarks/performance/8bsuavnu"
+     ],
+     "wall_w": null,
+     "power_note": "not measured; median of n=4 community runs (min 29.0, max 30.5); RAM 16 GB, 32 GB; dates 2026-08-21..2026-09-29; oMLX v0.6.1, v0.7.0.dev4 (checked subset)"
     },
     {
      "chip": "M1 Pro",
      "gpu_cores": 16,
      "device": null,
-     "tok_s": 33.8,
-     "tok_s_robust": 33.8,
-     "n_robust": 3,
+     "tok_s": 32.4,
+     "tok_s_robust": 32.4,
+     "n_robust": 7,
      "tok_s_approx": false,
-     "n_runs": 3,
-     "tok_s_min": 33.6,
+     "n_runs": 7,
+     "tok_s_min": 30.0,
      "tok_s_max": 34.8,
      "example_urls": [
-      "https://omlx.ai/benchmarks/performance/1wgi4tiy",
-      "https://omlx.ai/benchmarks/performance/bom033md",
-      "https://omlx.ai/benchmarks/performance/zvi5rn04"
+      "https://omlx.ai/benchmarks/performance/8np75jpz",
+      "https://omlx.ai/benchmarks/performance/z9ctfm91",
+      "https://omlx.ai/benchmarks/performance/bom033md"
      ],
      "wall_w": null,
-     "power_note": "not measured; median of n=3 community runs (min 33.6, max 34.8); RAM 16 GB; dates 2026-11-25..2026-12-07; oMLX v0.8.3, v0.8.5 (checked subset)"
+     "power_note": "not measured; median of n=7 community runs (min 30.0, max 34.8); RAM 16 GB, 32 GB; dates 2026-08-22..2026-12-07; oMLX v0.6.2, v0.8.3, v0.8.5 (checked subset)"
+    },
+    {
+     "chip": "M1 Ultra",
+     "gpu_cores": 48,
+     "device": null,
+     "tok_s": 69.8,
+     "tok_s_robust": 69.8,
+     "n_robust": 1,
+     "tok_s_approx": false,
+     "n_runs": 1,
+     "tok_s_min": 69.8,
+     "tok_s_max": 69.8,
+     "example_urls": [
+      "https://omlx.ai/benchmarks/performance/7liy3tge"
+     ],
+     "wall_w": null,
+     "power_note": "not measured; median of n=1 community runs (min 69.8, max 69.8); RAM 128 GB; dates 2026-09-23..2026-09-23; oMLX v0.6.4 (checked subset)"
+    },
+    {
+     "chip": "M2",
+     "gpu_cores": 10,
+     "device": null,
+     "tok_s": 18.8,
+     "tok_s_robust": 18.8,
+     "n_robust": 1,
+     "tok_s_approx": false,
+     "n_runs": 1,
+     "tok_s_min": 18.8,
+     "tok_s_max": 18.8,
+     "example_urls": [
+      "https://omlx.ai/benchmarks/performance/pr55n081"
+     ],
+     "wall_w": null,
+     "power_note": "not measured; median of n=1 community runs (min 18.8, max 18.8); RAM 24 GB; dates 2026-08-20..2026-08-20; oMLX v0.6.1 (checked subset)"
+    },
+    {
+     "chip": "M2 Max",
+     "gpu_cores": 30,
+     "device": null,
+     "tok_s": 59.5,
+     "tok_s_robust": 59.5,
+     "n_robust": 2,
+     "tok_s_approx": false,
+     "n_runs": 2,
+     "tok_s_min": 59.4,
+     "tok_s_max": 59.5,
+     "example_urls": [
+      "https://omlx.ai/benchmarks/performance/y2jvlm4w",
+      "https://omlx.ai/benchmarks/performance/8dwf5ib5"
+     ],
+     "wall_w": null,
+     "power_note": "not measured; median of n=2 community runs (min 59.4, max 59.5); RAM 32 GB; dates 2026-08-21..2026-09-24; oMLX v0.5.7, v0.6.4 (checked subset)"
+    },
+    {
+     "chip": "M2 Max",
+     "gpu_cores": 38,
+     "device": null,
+     "tok_s": 33.5,
+     "tok_s_robust": 33.5,
+     "n_robust": 1,
+     "tok_s_approx": false,
+     "n_runs": 1,
+     "tok_s_min": 33.5,
+     "tok_s_max": 33.5,
+     "example_urls": [
+      "https://omlx.ai/benchmarks/performance/iorfkmzr"
+     ],
+     "wall_w": null,
+     "power_note": "not measured; median of n=1 community runs (min 33.5, max 33.5); RAM 32 GB; dates 2026-08-24..2026-08-24; oMLX v0.6.3rc3 (checked subset); SUSPECT: tok/s per GB/s is 0.56x the Max-tier median for this model (speculative/MTP runs, misreported chip, or throttled/swapping)",
+     "suspect": true
+    },
+    {
+     "chip": "M2 Pro",
+     "gpu_cores": 16,
+     "device": null,
+     "tok_s": 34.5,
+     "tok_s_robust": 34.8,
+     "n_robust": 5,
+     "tok_s_approx": false,
+     "n_runs": 6,
+     "tok_s_min": 8.2,
+     "tok_s_max": 35.6,
+     "example_urls": [
+      "https://omlx.ai/benchmarks/performance/ixxlw68t",
+      "https://omlx.ai/benchmarks/performance/76xv3opq",
+      "https://omlx.ai/benchmarks/performance/wlqgjh24"
+     ],
+     "wall_w": null,
+     "power_note": "not measured; median of n=6 community runs (min 8.2, max 35.6); RAM 16 GB; dates 2026-08-21..2026-08-26; oMLX v0.6.3rc1, v0.6.3rc2 (checked subset); WIDE SPREAD"
+    },
+    {
+     "chip": "M2 Ultra",
+     "gpu_cores": 76,
+     "device": null,
+     "tok_s": 87.8,
+     "tok_s_robust": 87.8,
+     "n_robust": 1,
+     "tok_s_approx": false,
+     "n_runs": 1,
+     "tok_s_min": 87.8,
+     "tok_s_max": 87.8,
+     "example_urls": [
+      "https://omlx.ai/benchmarks/performance/uq9tcguj"
+     ],
+     "wall_w": null,
+     "power_note": "not measured; median of n=1 community runs (min 87.8, max 87.8); RAM 192 GB; dates 2026-08-27..2026-08-27; oMLX v0.6.3rc3 (checked subset)"
     },
     {
      "chip": "M3",
      "gpu_cores": 10,
      "device": null,
-     "tok_s": 18.3,
-     "tok_s_robust": 18.3,
-     "n_robust": 1,
+     "tok_s": 18.1,
+     "tok_s_robust": 18.1,
+     "n_robust": 3,
      "tok_s_approx": false,
-     "n_runs": 1,
-     "tok_s_min": 18.3,
+     "n_runs": 3,
+     "tok_s_min": 16.5,
      "tok_s_max": 18.3,
      "example_urls": [
-      "https://omlx.ai/benchmarks/performance/jn7zcg9k"
+      "https://omlx.ai/benchmarks/performance/lk4d65d8",
+      "https://omlx.ai/benchmarks/performance/jn7zcg9k",
+      "https://omlx.ai/benchmarks/performance/d7gt9t88"
      ],
      "wall_w": null,
-     "power_note": "not measured; median of n=1 community runs (min 18.3, max 18.3); RAM 16 GB; dates 2026-11-02..2026-11-02; oMLX v0.7.3 (checked subset)"
+     "power_note": "not measured; median of n=3 community runs (min 16.5, max 18.3); RAM 16 GB; dates 2026-08-21..2026-11-02; oMLX v0.7.2, v0.7.3 (checked subset)"
     },
     {
      "chip": "M3 Pro",
      "gpu_cores": 18,
      "device": null,
-     "tok_s": 28.0,
-     "tok_s_robust": 28.0,
-     "n_robust": 5,
+     "tok_s": 27.9,
+     "tok_s_robust": 27.9,
+     "n_robust": 6,
      "tok_s_approx": false,
-     "n_runs": 5,
+     "n_runs": 6,
      "tok_s_min": 25.7,
      "tok_s_max": 28.1,
      "example_urls": [
+      "https://omlx.ai/benchmarks/performance/odne01vd",
       "https://omlx.ai/benchmarks/performance/k0dsl44z",
-      "https://omlx.ai/benchmarks/performance/onenhl3k",
-      "https://omlx.ai/benchmarks/performance/qj9omtot"
+      "https://omlx.ai/benchmarks/performance/onenhl3k"
      ],
      "wall_w": null,
-     "power_note": "not measured; median of n=5 community runs (min 25.7, max 28.1); RAM 36 GB; dates 2026-10-31..2026-11-23; oMLX v0.7.2, v0.7.3, v0.8.3 (checked subset)"
+     "power_note": "not measured; median of n=6 community runs (min 25.7, max 28.1); RAM 36 GB; dates 2026-08-24..2026-11-23; oMLX v0.7.0, v0.7.2, v0.7.3, v0.8.3 (checked subset)"
     },
     {
      "chip": "M4",
@@ -13110,37 +13240,39 @@
      "chip": "M4",
      "gpu_cores": 10,
      "device": null,
-     "tok_s": 20.9,
-     "tok_s_robust": 20.7,
-     "n_robust": 8,
+     "tok_s": 20.5,
+     "tok_s_robust": 20.5,
+     "n_robust": 29,
      "tok_s_approx": false,
-     "n_runs": 9,
+     "n_runs": 30,
      "tok_s_min": 16.4,
      "tok_s_max": 29.3,
      "example_urls": [
-      "https://omlx.ai/benchmarks/performance/8oc3id7k",
       "https://omlx.ai/benchmarks/performance/k54lk0nm",
-      "https://omlx.ai/benchmarks/performance/8cxx5d1z"
+      "https://omlx.ai/benchmarks/performance/jza7yqjh",
+      "https://omlx.ai/benchmarks/performance/mkyzhmom"
      ],
      "wall_w": null,
-     "power_note": "not measured; median of n=9 community runs (min 16.4, max 29.3); RAM 16 GB, 24 GB, 32 GB; dates 2026-10-22..2026-12-21; oMLX v0.6.4, v0.7.3.dev2 (checked subset); WIDE SPREAD"
+     "power_note": "not measured; median of n=30 community runs (min 16.4, max 29.3); RAM 16 GB, 24 GB, 32 GB; dates 2026-08-20..2026-12-21; oMLX v0.6.4, v0.7.0, v0.7.3.dev2 (checked subset); WIDE SPREAD"
     },
     {
      "chip": "M4 Max",
      "gpu_cores": 32,
      "device": null,
-     "tok_s": 68.7,
-     "tok_s_robust": 68.7,
-     "n_robust": 1,
+     "tok_s": 65.8,
+     "tok_s_robust": 65.8,
+     "n_robust": 4,
      "tok_s_approx": false,
-     "n_runs": 1,
-     "tok_s_min": 68.7,
+     "n_runs": 4,
+     "tok_s_min": 65.4,
      "tok_s_max": 68.7,
      "example_urls": [
-      "https://omlx.ai/benchmarks/performance/gb8484pz"
+      "https://omlx.ai/benchmarks/performance/fbnb1cba",
+      "https://omlx.ai/benchmarks/performance/lrzs7zyc",
+      "https://omlx.ai/benchmarks/performance/8ziz9n6w"
      ],
      "wall_w": null,
-     "power_note": "not measured; median of n=1 community runs (min 68.7, max 68.7); RAM 36 GB; dates 2026-12-20..2026-12-20; oMLX v0.8.7 (checked subset)"
+     "power_note": "not measured; median of n=4 community runs (min 65.4, max 68.7); RAM 36 GB; dates 2026-09-18..2026-12-20; oMLX v0.6.4, v0.8.7 (checked subset)"
     },
     {
      "chip": "M4 Max",
@@ -13148,52 +13280,56 @@
      "device": null,
      "tok_s": 87.6,
      "tok_s_robust": 87.6,
-     "n_robust": 1,
+     "n_robust": 3,
      "tok_s_approx": false,
-     "n_runs": 1,
-     "tok_s_min": 87.6,
-     "tok_s_max": 87.6,
+     "n_runs": 3,
+     "tok_s_min": 85.5,
+     "tok_s_max": 91.2,
      "example_urls": [
-      "https://omlx.ai/benchmarks/performance/48hfzzob"
+      "https://omlx.ai/benchmarks/performance/48hfzzob",
+      "https://omlx.ai/benchmarks/performance/aaqr3x96",
+      "https://omlx.ai/benchmarks/performance/qu6m7x83"
      ],
      "wall_w": null,
-     "power_note": "not measured; median of n=1 community runs (min 87.6, max 87.6); RAM 64 GB; dates 2026-12-14..2026-12-14; oMLX v0.8.6rc1 (checked subset)"
+     "power_note": "not measured; median of n=3 community runs (min 85.5, max 91.2); RAM 128 GB, 64 GB; dates 2026-08-24..2026-12-14; oMLX v0.6.3rc1, v0.7.0.dev4, v0.8.6rc1 (checked subset)"
     },
     {
      "chip": "M4 Pro",
      "gpu_cores": 16,
      "device": null,
-     "tok_s": 49.8,
-     "tok_s_robust": 49.8,
-     "n_robust": 2,
+     "tok_s": 47.8,
+     "tok_s_robust": 47.8,
+     "n_robust": 15,
      "tok_s_approx": false,
-     "n_runs": 2,
-     "tok_s_min": 49.6,
-     "tok_s_max": 50.0,
+     "n_runs": 15,
+     "tok_s_min": 45.5,
+     "tok_s_max": 50.1,
      "example_urls": [
-      "https://omlx.ai/benchmarks/performance/z2whorjw",
-      "https://omlx.ai/benchmarks/performance/j81m9x3e"
+      "https://omlx.ai/benchmarks/performance/yszlivb1",
+      "https://omlx.ai/benchmarks/performance/36teit8d",
+      "https://omlx.ai/benchmarks/performance/79seo05w"
      ],
      "wall_w": null,
-     "power_note": "not measured; median of n=2 community runs (min 49.6, max 50.0); RAM 24 GB; dates 2026-12-05..2026-12-05; oMLX v0.8.2 (checked subset)"
+     "power_note": "not measured; median of n=15 community runs (min 45.5, max 50.1); RAM 24 GB, 48 GB, 64 GB; dates 2026-08-20..2026-12-05; oMLX v0.6.2, v0.6.3rc1, v0.7.0, v0.8.2 (checked subset)"
     },
     {
      "chip": "M4 Pro",
      "gpu_cores": 20,
      "device": null,
-     "tok_s": 50.4,
-     "tok_s_robust": 50.4,
-     "n_robust": 2,
+     "tok_s": 49.9,
+     "tok_s_robust": 50.0,
+     "n_robust": 6,
      "tok_s_approx": false,
-     "n_runs": 2,
-     "tok_s_min": 50.0,
+     "n_runs": 7,
+     "tok_s_min": 32.1,
      "tok_s_max": 50.8,
      "example_urls": [
+      "https://omlx.ai/benchmarks/performance/xd15saj3",
       "https://omlx.ai/benchmarks/performance/2skwm504",
-      "https://omlx.ai/benchmarks/performance/x88ccl24"
+      "https://omlx.ai/benchmarks/performance/mp2akgln"
      ],
      "wall_w": null,
-     "power_note": "not measured; median of n=2 community runs (min 50.0, max 50.8); RAM 64 GB; dates 2026-10-24..2026-10-30; oMLX v0.7.2, v0.7.3rc1 (checked subset)"
+     "power_note": "not measured; median of n=7 community runs (min 32.1, max 50.8); RAM 24 GB, 48 GB, 64 GB; dates 2026-08-20..2026-10-30; oMLX v0.7.0, v0.7.1.dev1, v0.7.2, v0.7.3rc1 (checked subset); WIDE SPREAD"
     },
     {
      "chip": "M5",
@@ -13215,59 +13351,98 @@
      "power_note": "not measured; median of n=7 community runs (min 27.1, max 28.5); RAM 16 GB; dates 2026-11-02..2026-12-11; oMLX v0.7.3, v0.8.6rc1 (checked subset)"
     },
     {
+     "chip": "M5",
+     "gpu_cores": 10,
+     "device": null,
+     "tok_s": 17.5,
+     "tok_s_robust": 17.5,
+     "n_robust": 2,
+     "tok_s_approx": false,
+     "n_runs": 2,
+     "tok_s_min": 8.0,
+     "tok_s_max": 27.0,
+     "example_urls": [
+      "https://omlx.ai/benchmarks/performance/6lihv81c",
+      "https://omlx.ai/benchmarks/performance/c92wxtrb"
+     ],
+     "wall_w": null,
+     "power_note": "not measured; median of n=2 community runs (min 8.0, max 27.0); RAM 24 GB, 32 GB; dates 2026-08-22..2026-10-09; oMLX v0.6.3rc1, v0.7.0rc1 (checked subset)"
+    },
+    {
+     "chip": "M5 Max",
+     "gpu_cores": 40,
+     "device": null,
+     "tok_s": 95.6,
+     "tok_s_robust": 95.9,
+     "n_robust": 7,
+     "tok_s_approx": false,
+     "n_runs": 8,
+     "tok_s_min": 38.1,
+     "tok_s_max": 102.3,
+     "example_urls": [
+      "https://omlx.ai/benchmarks/performance/478ihsjx",
+      "https://omlx.ai/benchmarks/performance/tuemz236",
+      "https://omlx.ai/benchmarks/performance/8ag2j5ya"
+     ],
+     "wall_w": null,
+     "power_note": "not measured; median of n=8 community runs (min 38.1, max 102.3); RAM 128 GB, 64 GB; dates 2026-08-21..2026-10-16; oMLX v0.6.3rc2, v0.6.3rc3, v0.7.0 (checked subset); WIDE SPREAD"
+    },
+    {
      "chip": "M5 Pro",
      "gpu_cores": 16,
      "device": null,
-     "tok_s": 55.7,
-     "tok_s_robust": 55.7,
-     "n_robust": 1,
+     "tok_s": 53.8,
+     "tok_s_robust": 54.8,
+     "n_robust": 9,
      "tok_s_approx": false,
-     "n_runs": 1,
-     "tok_s_min": 55.7,
-     "tok_s_max": 55.7,
+     "n_runs": 10,
+     "tok_s_min": 32.7,
+     "tok_s_max": 55.9,
      "example_urls": [
-      "https://omlx.ai/benchmarks/performance/8hjikv6i"
+      "https://omlx.ai/benchmarks/performance/hknzrn9z",
+      "https://omlx.ai/benchmarks/performance/p3c8gr1w",
+      "https://omlx.ai/benchmarks/performance/ge6233ik"
      ],
      "wall_w": null,
-     "power_note": "not measured; median of n=1 community runs (min 55.7, max 55.7); RAM 48 GB; dates 2026-10-22..2026-10-22; oMLX v0.7.2 (checked subset)"
+     "power_note": "not measured; median of n=10 community runs (min 32.7, max 55.9); RAM 24 GB, 48 GB; dates 2026-08-20..2026-10-22; oMLX v0.6.2, v0.7.2 (checked subset); WIDE SPREAD"
     },
     {
      "chip": "M5 Pro",
      "gpu_cores": 20,
      "device": null,
-     "tok_s": 57.1,
-     "tok_s_robust": 57.2,
-     "n_robust": 10,
+     "tok_s": 56.7,
+     "tok_s_robust": 56.9,
+     "n_robust": 16,
      "tok_s_approx": false,
-     "n_runs": 11,
+     "n_runs": 17,
      "tok_s_min": 33.8,
      "tok_s_max": 57.4,
      "example_urls": [
+      "https://omlx.ai/benchmarks/performance/h7e7ss3f",
       "https://omlx.ai/benchmarks/performance/wg0nzbqe",
-      "https://omlx.ai/benchmarks/performance/0jku57jw",
-      "https://omlx.ai/benchmarks/performance/ej2bu39j"
+      "https://omlx.ai/benchmarks/performance/0jku57jw"
      ],
      "wall_w": null,
-     "power_note": "not measured; median of n=11 community runs (min 33.8, max 57.4); RAM 24 GB, 48 GB, 64 GB; dates 2026-11-02..2026-12-19; oMLX v0.7.0, v0.8.5 (checked subset); WIDE SPREAD"
+     "power_note": "not measured; median of n=17 community runs (min 33.8, max 57.4); RAM 24 GB, 48 GB, 64 GB; dates 2026-08-24..2026-12-19; oMLX v0.7.0, v0.8.5 (checked subset); WIDE SPREAD"
     },
     {
      "chip": "M6",
      "gpu_cores": 12,
      "device": null,
-     "tok_s": 29.7,
-     "tok_s_robust": 29.7,
-     "n_robust": 4,
+     "tok_s": 29.8,
+     "tok_s_robust": 29.8,
+     "n_robust": 5,
      "tok_s_approx": false,
-     "n_runs": 4,
+     "n_runs": 5,
      "tok_s_min": 28.8,
-     "tok_s_max": 30.8,
+     "tok_s_max": 31.1,
      "example_urls": [
       "https://omlx.ai/benchmarks/performance/rghcnjyz",
       "https://omlx.ai/benchmarks/performance/uebrzikx",
-      "https://omlx.ai/benchmarks/performance/nk7ke5iy"
+      "https://omlx.ai/benchmarks/performance/mu47794c"
      ],
      "wall_w": null,
-     "power_note": "not measured; median of n=4 community runs (min 28.8, max 30.8); RAM 16 GB, 32 GB; dates 2026-12-01..2026-12-12; oMLX v0.8.4, v0.8.5, v0.8.5rc2 (checked subset)"
+     "power_note": "not measured; median of n=5 community runs (min 28.8, max 31.1); RAM 16 GB, 32 GB; dates 2026-10-12..2026-12-12; oMLX v0.7.1.dev1, v0.8.4, v0.8.5, v0.8.5rc2 (checked subset)"
     }
    ]
   },
