@@ -1,6 +1,8 @@
 """-> data16.json  Small-variant LLM sets from omlx_more_rows.json (oMLX Community Benchmarks, MLX 4-bit, 1k-token context):
 Qwen3.5 0.8B, 2B, 4B and 9B, Qwen3.8 9B, Gemma 3 1B and 4B, Gemma 3n E4B, Gemma 4 E4B and E2B (small, set 'omlxq') and Gemma 4 12B
-(mid-size, 'omlxl'), each with eight chips or more. Rules are llm4.py's and llm5.py's: the robust median of the bin that matches the
+(mid-size, 'omlxl'), each with eight chips or more; since 2026-12-21 also 22 more models up to about 10B (Llama 3.1/3 8B,
+Mistral 7B, Ministral 3 8B, Qwen3 4B/8B, Qwen2.5 and Qwen2.5-Coder 7B/1.5B, Qwen2.5-VL 7B, Qwen3-VL 8B/4B, two DeepSeek R1 distills, Granite 4.1 8B,
+Ornith 1.5 9B, LFM2.5 8B-A1B/1.2B, LFM3 1.7B, SmolLM3 3B, Phi-4-mini-reasoning). Rules are llm4.py's and llm5.py's: the robust median of the bin that matches the
 chip's Llama 2 7B point, suspect bins skipped, power = that chip's Llama 2 7B decode estimate widened by 10%, grade 'B' for up to two runs.
 New here: a bandwidth check that drops any bin faster than the chip's rated memory bandwidth could stream the model's 4-bit weights."""
 import json, math

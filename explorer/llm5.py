@@ -1,6 +1,6 @@
 """-> data15.json  Mid-size (12 to 50B) LLM sets, from omlx_mid_rows.json (each set with its source URL and notes):
 oMLX Community Benchmarks (MLX 4-bit, 1k-token context) for gpt-oss 20B, Qwen3 14B and Qwen3.5 27B on every chip, and
-nineteen other oMLX mid-size sets (Qwen4 35B-A3B added 2026-12-21) with eight chips or more (kept out of the every-model view, as llm4.py does for the Qwen
+thirty-three other oMLX sets (Qwen4 35B-A3B, eight more 12-50B sets and six over 50B added 2026-12-21) with eight chips or more (kept out of the every-model view, as llm4.py does for the Qwen
 small sets); the llama.cpp gpt-oss guide thread (#15396, llama-bench tg128) on seven chips; and three wall readings:
 Jeff Geerling's M3 Ultra Qwen3 32B and Llama 2 13B runs (227 W peak) and an M4 Pro Mac mini running Qwen3 32B at ~40 W.
 Speed-only rows reuse the chip's Llama 2 7B decode-power estimate widened by 10%, exactly as llm4.py does."""
