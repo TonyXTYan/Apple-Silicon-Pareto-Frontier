@@ -19,6 +19,7 @@ async def main():
         pg=await b.new_page(viewport={'width':1360,'height':1100}); errs=[]
         pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(INDEX); await pg.wait_for_timeout(400); await pg.evaluate("document.querySelector('.tab[data-w=\"llm\"]').click()"); await pg.wait_for_timeout(200)
+        await pg.select_option('#lmod',''); await pg.wait_for_timeout(250)  # the every-model collection (the page opens on popular models)
         if await pg.evaluate("S.w")!='llm': errs.append('default tab is not LLM')
         names=list(MODELS)
         if not await pg.evaluate("names=>names.every(n=>S.pts.some(p=>p.r.model===n))",names): errs.append('every-model view should include every new oMLX model')

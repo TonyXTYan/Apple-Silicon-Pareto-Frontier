@@ -27,6 +27,7 @@ async def main():
         pg=await b.new_page(viewport={'width':1360,'height':1100}); errs=[]
         pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(INDEX); await pg.wait_for_timeout(400); await pg.evaluate("document.querySelector('.tab[data-w=\"llm\"]').click()"); await pg.wait_for_timeout(200)
+        await pg.select_option('#lmod',''); await pg.wait_for_timeout(250)  # the every-model collection (the page opens on popular models)
         names=list(NEW)
         r=await pg.evaluate("""names=>{const ll={};for(const r of ALL)if(r.w==='llm'&&r.model==='Llama 2 7B Q4_0'&&r.src==='llamacpp')ll[r.chip]=r.p;
           const out={};for(const m of names){const v=ALL.filter(r=>r.w==='llm'&&r.model===m);
