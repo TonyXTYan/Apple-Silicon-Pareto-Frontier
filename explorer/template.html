@@ -583,7 +583,8 @@ const S={allScales:false,scaleHover:null,fest:true,hm:new Set(['rel']),lbm:CB24,
    two or more sets), which is what the per-game ratio, the device frontier and the set axes key on */
 const mkey=r=>String(r.model||'').replace(' (oMLX)','');
 const MAKERS=[['Qwen',/^Qwen/i,'Alibaba'],['Llama',/^Llama/i,'Meta'],['Gemma',/^Gemma/i,'Google'],['gpt-oss',/^gpt-oss/i,'OpenAI'],['DeepSeek',/^DeepSeek/i,'DeepSeek'],
-  ['Mistral',/^(Mistral|Devstral|Mixtral|Ministral|Codestral|Magistral)/i,'Mistral AI: Mistral and Devstral'],['Kimi',/^Kimi/i,'Moonshot AI'],['Phi',/^Phi/i,'Microsoft'],['Other',null,'runs whose source does not name the model family']];
+  ['Mistral',/^(Mistral|Devstral|Mixtral|Ministral|Codestral|Magistral)/i,'Mistral AI: Mistral, Ministral and Devstral'],['Kimi',/^Kimi/i,'Moonshot AI'],['Phi',/^Phi/i,'Microsoft'],
+  ['Muse',/^Muse/i,'Meta: Muse-Glimmer'],['Nemotron',/^Nemotron/i,'NVIDIA'],['Granite',/^Granite/i,'IBM'],['LFM',/^LFM/i,'Liquid AI'],['SmolLM',/^SmolLM/i,'Hugging Face'],['Ornith',/^Ornith/i,'Ornith AI'],['Inkling',/^Inkling/i,'Thinking Machines Lab'],['Other',null,'runs whose source does not name the model family']];
 const makerOf=m=>(MAKERS.find(x=>x[1]&&x[1].test(m))||MAKERS[MAKERS.length-1])[0];
 const MODELS=[...new Set(ALL.filter(r=>r.w==='llm'&&r.model).map(mkey))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
 const MK=MAKERS.map(([k,,who])=>[k,MODELS.filter(m=>makerOf(m)===k),who]).filter(x=>x[1].length);

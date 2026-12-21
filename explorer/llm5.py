@@ -34,7 +34,16 @@ SETS={'gpt-oss 20B (21B total / 3.6B active MoE)':('gpt-oss 20B (oMLX)','omlx','
  'Qwen3.6 27B':('Qwen3.6 27B (oMLX)','omlxl','omlx_q36_27',''),
  'Qwen3.8 27B':('Qwen3.8 27B (oMLX)','omlxl','omlx_q38_27',''),
  'Gemma 4 31B it':('Gemma 4 31B (oMLX)','omlxl','omlx_g4_31',''),
- 'Gemma 4 26B-A4B it (MoE)':('Gemma 4 26B-A4B (oMLX)','omlxl','omlx_g4_26a4',f'This is {MOE} (about 4B active).')}
+ 'Gemma 4 26B-A4B it (MoE)':('Gemma 4 26B-A4B (oMLX)','omlxl','omlx_g4_26a4',f'This is {MOE} (about 4B active).'),
+ # added 2026-12-21: every other 12-50B base model with a plain 4-bit MLX build on eight chips or more
+ 'Muse-Glimmer 30B':('Muse-Glimmer 30B (oMLX)','omlxl','omlx_muse_30',"Meta's Muse-Glimmer 30B, a dense multimodal model, decoding text."),
+ 'Muse-Glimmer 1.5 30B (plain and QAD-INT4 4-bit builds pooled)':('Muse-Glimmer 1.5 30B (oMLX)','omlxl','omlx_muse15_30',"Meta's Muse-Glimmer 1.5 30B (dense), decoding text; the plain MLX 4-bit and the QAD-INT4 MLX 4-bit builds are pooled, as the QAT and plain Gemma builds are."),
+ 'LFM2.5 24B-A2B (MoE)':('LFM2.5 24B-A2B (oMLX)','omlxl','omlx_lfm25_24a2',f"Liquid AI's LFM2.5 24B-A2B is {MOE} (about 2B active)."),
+ 'Nemotron 3.5 Lightning 30B-A3B (MoE)':('Nemotron 3.5 Lightning 30B-A3B (oMLX)','omlxl','omlx_nem35l_30a3',f"NVIDIA's Nemotron 3.5 Lightning 30B-A3B is {MOE} (about 3B active)."),
+ 'Nemotron 3 Nano 30B-A3B (MoE)':('Nemotron 3 Nano 30B-A3B (oMLX)','omlxl','omlx_nem3n_30a3',f"NVIDIA's Nemotron 3 Nano 30B-A3B is {MOE} (about 3B active)."),
+ 'Qwen2.5-Coder 14B Instruct':('Qwen2.5-Coder 14B (oMLX)','omlxl','omlx_q25c_14',''),
+ 'Inkling 2 Mini (26B MoE, looped)':('Inkling 2 Mini 26B-A3B (oMLX)','omlxl','omlx_ink2m_26',f"Thinking Machines Lab's Inkling 2 Mini is {MOE} (26.4B total, about 3.4B active) that runs its middle layers three times with shared weights, about 5.4B effective active parameters per token."),
+ 'Qwen3-VL 30B-A3B Instruct (MoE, text decode)':('Qwen3-VL 30B-A3B (oMLX)','omlxl','omlx_q3vl_30a3',f'This is {MOE} (about 3B active), a vision-language model decoding text.')}
 # bins left out by hand: faster than the chip's memory bandwidth can stream the weights (about 17 GB at 4-bit for Gemma 4 31B on
 # the M5's 153 GB/s, so at most about 9 tok/s), which points to speculative decoding the filters missed
 IMPLAUSIBLE={('Gemma 4 31B it','M5'):'16.4 tok/s, about twice what 153 GB/s can stream for 17 GB of weights'}

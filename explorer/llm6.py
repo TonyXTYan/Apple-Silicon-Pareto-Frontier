@@ -15,6 +15,7 @@ BW={'M1':68,'M1 Pro':200,'M1 Max':400,'M1 Ultra':800,'M2':100,'M2 Pro':200,'M2 M
 bw=lambda c,gc:BW.get((c,gc)) or BW.get(c)
 # source model -> page model name, set, source key, a lower bound on the GB of 4-bit weights streamed per token (non-embedding weights; bandwidth check), extra note. Names carry the size ("NNB"),
 # which the page's size chips parse. Qwen3.5 9B keeps '4-bit' to share a frontier with the MLX-vs-GGUF Qwen3.5 9B rows already on the page.
+VL='A vision-language model; the benchmark decodes text only, so per token only its language model is read.'
 EFF='Per-layer embeddings are looked up rather than streamed, so the bytes read per token follow the effective size, not the raw parameter count.'
 SETS={'Qwen3.5 0.8B':('Qwen3.5 0.8B (oMLX)','omlxq','omlx_q35_08',0.4,''),
  'Qwen3.5 2B':('Qwen3.5 2B (oMLX)','omlxq','omlx_q35_2',1.0,''),
@@ -26,11 +27,35 @@ SETS={'Qwen3.5 0.8B':('Qwen3.5 0.8B (oMLX)','omlxq','omlx_q35_08',0.4,''),
  'Gemma 3n E4B it (4B effective of 8B raw)':('Gemma 3n E4B (oMLX)','omlxq','omlx_g3n_e4',2.0,'Gemma 3n E4B has about 8B raw parameters but 4B effective. '+EFF),
  'Gemma 4 E4B it (4B effective)':('Gemma 4 E4B (oMLX)','omlxq','omlx_g4_e4',2.0,'Gemma 4 E4B is a 4B-effective model with larger raw size. '+EFF),
  'Gemma 4 E2B it (2B effective)':('Gemma 4 E2B (oMLX)','omlxq','omlx_g4_e2',1.0,'Gemma 4 E2B is a 2B-effective model with larger raw size. '+EFF),
- 'Gemma 4 12B it':('Gemma 4 12B (oMLX)','omlxl','omlx_g4_12',6.0,'')}
+ 'Gemma 4 12B it':('Gemma 4 12B (oMLX)','omlxl','omlx_g4_12',6.0,''),
+ # added 2026-12-21: every other base model with a plain 4-bit MLX build up to about 10B on eight chips or more. Qwen3 4B and 8B keep '4-bit'
+ # to share a frontier with the MLX-vs-GGUF rows of the same names; DeepSeek R1 7B follows the existing 'DeepSeek R1 14B (oMLX)'.
+ 'Llama 3.1 8B Instruct':('Llama 3.1 8B (oMLX)','omlxq','omlx_l31_8',3.5,''),
+ 'Llama 3 8B Instruct':('Llama 3 8B (oMLX)','omlxq','omlx_l3_8',3.5,''),
+ 'Mistral 7B Instruct v0.3':('Mistral 7B (oMLX)','omlxq','omlx_m7',3.4,'Mistral 7B Instruct v0.3.'),
+ 'Ministral 3 8B Instruct (2512)':('Ministral 3 8B (oMLX)','omlxq','omlx_min3_8',3.5,'Ministral 3 8B Instruct (2512).'),
+ 'Qwen3 4B (base + Instruct-2507 pooled)':('Qwen3 4B 4-bit (oMLX)','omlxq','omlx_q3_4',1.8,'Base Qwen3 4B and Instruct-2507 runs (same architecture) are pooled.'),
+ 'Qwen3 8B':('Qwen3 8B 4-bit (oMLX)','omlxq','omlx_q3_8',3.4,''),
+ 'Qwen2.5 7B Instruct':('Qwen2.5 7B (oMLX)','omlxq','omlx_q25_7',3.2,''),
+ 'Qwen2.5 1.5B Instruct':('Qwen2.5 1.5B (oMLX)','omlxq','omlx_q25_15',0.65,''),
+ 'Qwen2.5-Coder 7B Instruct':('Qwen2.5-Coder 7B (oMLX)','omlxq','omlx_q25c_7',3.2,''),
+ 'Qwen2.5-Coder 1.5B (base + Instruct pooled)':('Qwen2.5-Coder 1.5B (oMLX)','omlxq','omlx_q25c_15',0.65,'Base and Instruct runs (same architecture) are pooled.'),
+ 'Qwen2.5-VL 7B Instruct (text decode)':('Qwen2.5-VL 7B (oMLX)','omlxq','omlx_q25vl_7',3.2,VL),
+ 'Qwen3-VL 8B Instruct (text decode)':('Qwen3-VL 8B (oMLX)','omlxq','omlx_q3vl_8',3.4,VL),
+ 'Qwen3-VL 4B Instruct (text decode)':('Qwen3-VL 4B (oMLX)','omlxq','omlx_q3vl_4',1.8,VL),
+ 'DeepSeek-R1-0528-Qwen3 8B':('DeepSeek R1 0528 Qwen3 8B (oMLX)','omlxq','omlx_r1q3_8',3.4,'DeepSeek-R1-0528 distilled into Qwen3 8B.'),
+ 'DeepSeek-R1-Distill-Qwen 7B':('DeepSeek R1 7B (oMLX)','omlxq','omlx_r1_7',3.2,'DeepSeek-R1-Distill-Qwen 7B.'),
+ 'Granite 4.1 8B':('Granite 4.1 8B (oMLX)','omlxq','omlx_gr41_8',3.5,"IBM's dense Granite 4.1 8B."),
+ 'Ornith 1.5 9B':('Ornith 1.5 9B (oMLX)','omlxq','omlx_orn15_9',4.0,"Ornith AI's dense 9B reasoning model."),
+ 'LFM2.5 8B-A1B (MoE)':('LFM2.5 8B-A1B (oMLX)','omlxq','omlx_lfm25_8a1',0.6,"Liquid AI's LFM2.5 8B-A1B is a mixture of experts that reads only about 1.5B active parameters per token."),
+ 'LFM3 1.7B':('LFM3 1.7B (oMLX)','omlxq','omlx_lfm3_17',0.7,"Liquid AI's LFM3 1.7B."),
+ 'LFM2.5 1.2B Instruct':('LFM2.5 1.2B (oMLX)','omlxq','omlx_lfm25_12',0.5,"Liquid AI's LFM2.5 1.2B Instruct."),
+ 'SmolLM3 3B':('SmolLM3 3B (oMLX)','omlxq','omlx_smol3',1.4,"Hugging Face's SmolLM3 3B."),
+ 'Phi-4-mini-reasoning (3.8B)':('Phi-4-mini-reasoning 3.8B (oMLX)','omlxq','omlx_phi4mr',1.6,'The reasoning release of Phi-4-mini (the same 3.8B architecture as the Phi-4-mini-instruct set).')}
 def pnote(c,b,P,gb):
     return (f"No power was measured: wall power is this chip's Llama 2 7B decode-power estimate ({P:.0f} W, {b['plo']:g} to {b['phi']:g} W), widened by 10%, as for the other oMLX sets. "
             +("A small model streams fewer bytes per token than the 7B run, so the GPU may draw less and the efficiency here is more likely understated than overstated, most of all on the big chips, which are then limited by per-token latency rather than memory bandwidth."
-              if gb<4 else "A 4-bit model of this size streams about as many bytes per token as the 7B run, so the draw should be close to the 7B run's."))
+              if gb<3 else "A 4-bit model of this size streams about as many bytes per token as the 7B run, so the draw should be close to the 7B run's."))
 def cores_note(gc,want):
     if gc is None: return f" The GPU core count was not stated; the power estimate is for the {want}-core GPU."
     if gc==want: return ''
