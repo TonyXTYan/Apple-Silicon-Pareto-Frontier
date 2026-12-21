@@ -76,7 +76,7 @@ async def main():
           bad:S.pts.filter(p=>{const v=relOf(p.r);return !v||v.b.bm!==p.r.bm}).length,ring:document.querySelectorAll('#chart .baseline-ring').length,
           finding:document.getElementById('finding').textContent,legend:document.getElementById('legend').textContent})""")
         print('SPECpower',{k:v for k,v in r.items() if k not in ('finding','legend')})
-        if r['n']!=26 or r['drawn']!=26 or r['bms']!=[SPEC] or r['forms']!=['server'] or not r['meas']: errs.append('SPECpower points not rendered as 26 measured server points')
+        if r['n']!=27 or r['drawn']!=27 or r['bms']!=[SPEC] or r['forms']!=['server'] or not r['meas']: errs.append('SPECpower points not rendered as 27 measured server points')   # 26 from server.py + news.py's EPYC 9976
         if r['b']!='null' or r['k']!=1 or r['ring']!=0: errs.append('SPECpower must not set a baseline on its own')
         await pg.select_option('#base','AMD EPYC 9654|Lenovo ThinkSystem SR655 V3'); await pg.wait_for_timeout(1000)
         r2=await pg.evaluate("({tb:tabBase(curBase()).map(r=>r.dev),k:G.k,ring:document.querySelectorAll('#chart .baseline-ring').length,bad:S.pts.filter(p=>{const v=relOf(p.r);return !v||v.b.bm!==p.r.bm}).length})"); print('SPECpower with a server baseline',r2)
@@ -86,7 +86,7 @@ async def main():
         if mu: errs.append('matrix picked up SPECpower units')
         await pg.select_option('#base','M4 Max|MacBook Pro 14'); await pg.wait_for_timeout(250)
         r=await pg.evaluate("({k:G.k,n:S.pts.length,x:document.getElementById('basex').textContent,note:document.getElementById('wnote').textContent})"); print('SPECpower vs a Mac',r['k'],r['n'],r['x'])
-        if r['k']!=1 or r['n']!=26 or 'absolute' not in r['x'] or 'server baseline' not in r['note']: errs.append('SPECpower against a Mac baseline should stay absolute and say why')
+        if r['k']!=1 or r['n']!=27 or 'absolute' not in r['x'] or 'server baseline' not in r['note']: errs.append('SPECpower against a Mac baseline should stay absolute and say why')
         pg2=await b.new_page(viewport={'width':1360,'height':1100}); pg2.on('pageerror',lambda e:errs.append(str(e)))
         await pg2.goto(INDEX+'#cpu-all'); await pg2.wait_for_timeout(400); await pick(pg2,'lbmw',SPEC); await pg2.wait_for_timeout(200)
         await pg2.click('.tab[data-w="cpu-one"]'); await pg2.wait_for_timeout(250)

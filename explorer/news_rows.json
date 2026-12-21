@@ -1,0 +1,70 @@
+{
+ "researched": "2026-12-21",
+ "note": "New measured data found between 2026-11-21 and 2026-12-21 (and two Notebookcheck reviews of November 2026 that the page did not yet carry), read by news.py. Every value is from the URL in its source; nothing is read off a chart. Notebookcheck wall power is the whole laptop at the wall with an external monitor, given as average (minimum to maximum over the run). Cyberpunk efficiency is Notebookcheck's 'Power Efficiency - Cyberpunk 2077 ultra' chart value in fps per watt, the basis the page uses for every Apple Cyberpunk row.",
+ "sources": {
+  "nbc_mbp14_m6": {"name": "Notebookcheck, Apple MacBook Pro 14 M6 review (26 November 2026)", "url": "https://www.notebookcheck.net/Apple-MacBook-Pro-14-M6-Review-No-OLED-but-the-best-single-core-performance.1458776.0.html"},
+  "nbc_m6gpu": {"name": "Notebookcheck, Apple M6 12-core GPU (Cyberpunk efficiency and game frame rates per review unit)", "url": "https://www.notebookcheck.net/Apple-M6-12-Core-GPU-Benchmarks-and-Specs.1401995.0.html"},
+  "nbc_mbp14_oled": {"name": "Notebookcheck, Apple MacBook Pro 14 PROLED XDR (M5 Pro) review (5 November 2026)", "url": "https://www.notebookcheck.net/Amazing-OLED-panel-Apple-MacBook-Pro-14-PROLED-XDR-Review.1438048.0.html"},
+  "nbc_m5pro_gpu": {"name": "Notebookcheck, Apple M5 Pro 20-core GPU (Cyberpunk efficiency and game frame rates per review unit)", "url": "https://www.notebookcheck.net/Apple-M5-Pro-20-Core-GPU-Benchmarks-and-Specs.1244913.0.html"}
+ },
+ "machines": [
+  {"key": "m6_14", "chip": "M6", "dev": "MacBook Pro 14", "tier": "base", "form": "laptop", "gen": 6,
+   "unit": "MacBook Pro 14 M6 (12-core CPU, 12-core GPU, 16 GB, 1 TB), one fan",
+   "cinebench2024": {"src": "nbc_mbp14_m6",
+     "multi": {"score": 1419, "p": [41.1, 36.3, 47.4], "label": "Cinebench 2024 Multi Power (external Monitor): Ø41.1 (36.3-47.4) Watt"},
+     "single": {"score": 218, "p": [14.1, 12.9, 27.9], "label": "Cinebench 2024 Single Power (external Monitor): Ø14.1 (12.9-27.9) Watt"}},
+   "cyberpunk": {"src": "nbc_m6gpu", "src_power": "nbc_mbp14_m6", "eff": 0.928, "p": [37.3, 33.0, 39.5], "review_fps": 35.6,
+     "label": "Cyberpunk 2077 FHD ultra no FSR (external Monitor): Ø37.3 (33-39.5) Watt; Power Efficiency - Cyberpunk 2077 ultra: MacBook Pro 14 M6 0.928 fps per Watt (M6 12-core GPU page); the review's own 1080p Ultra (FSR off) result is 35.6 fps"},
+   "games": [
+     {"game": "bg3", "fps": 53.5, "src": "nbc_m6gpu", "label": "Baldur's Gate 3, ultra 1920x1080: 53.5 fps (MacBook Pro 14 M6)"},
+     {"game": "acs", "fps": 22, "src": "nbc_m6gpu", "label": "Assassin's Creed Shadows, ultra 1920x1080: 22 fps (MacBook Pro 14 M6)"}],
+   "cpubench": [
+     {"w": "cpu-all", "bm": "Geekbench 6", "value": 21247, "test": "Geekbench 6.7 multi-core", "src": "nbc_mbp14_m6"},
+     {"w": "cpu-one", "bm": "Geekbench 6", "value": 4673, "test": "Geekbench 6.7 single-core", "src": "nbc_mbp14_m6"},
+     {"w": "cpu-all", "bm": "Cinebench 2026", "value": 5536, "test": "Cinebench 2026 multi-core", "src": "nbc_mbp14_m6"},
+     {"w": "cpu-one", "bm": "Cinebench 2026", "value": 810, "test": "Cinebench 2026 single-core", "src": "nbc_mbp14_m6"}],
+   "note": "Notebookcheck's stress test (Prime95 and FurMark) peaks at 84.3 W and settles near 74.2 W; the review recommends a 90 W or larger adapter so the battery is not drawn down under the heaviest loads. The Cinebench and Cyberpunk runs averaged 41.1 and 37.3 W, well inside the 70 W adapter that ships with it.",
+   "apple": {"kind": "laptop", "idle_display_on_w": 3.94, "sleep_w": 0.25, "off_w": 0.14, "adapter_w": 70, "battery_wh": 72.4, "v230": {"off": 0.17, "sleep": 0.29, "idle_display_on": 4.07},
+     "url_power": "https://www.apple.com/environment/pdf/products/notebooks/MacBook_Pro_14-inch_M6_PER_Oct2026.pdf", "url_specs": "https://support.apple.com/en-us/148300",
+     "notes": "PER: table \"Power consumption for MacBook Pro 14-inch (M6)\", tested with the 70W USB-C Power Adapter; 115 V column (100 V: idle 4.00 W, sleep 0.25 W, off 0.14 W). Tech specs: 72.4-watt-hour battery, 70W USB-C Power Adapter in the box."}},
+  {"key": "m5pro_14oled", "chip": "M5 Pro", "dev": "MacBook Pro 14 (PROLED XDR)", "tier": "Pro", "form": "laptop", "gen": 5,
+   "unit": "MacBook Pro 14 PROLED XDR, M5 Pro 18-core CPU, 20-core GPU, 64 GB, 4 TB (shipped with the optional 140 W adapter)",
+   "cinebench2024": {"src": "nbc_mbp14_oled",
+     "multi": {"score": 2243, "p": [85.2, 75.6, 96.4], "label": "Cinebench 2024 Multi Power (external Monitor): Ø85.2 (75.6-96.4) Watt"},
+     "single": {"score": 196, "p": [20.3, 14.9, 41.8], "label": "Cinebench 2024 Single Power (external Monitor): Ø20.3 (14.9-41.8) Watt"}},
+   "cyberpunk": {"src": "nbc_m5pro_gpu", "src_power": "nbc_mbp14_oled", "eff": 0.7, "p": [78.3, 76.6, 79.4], "review_fps": 59.1,
+     "label": "Cyberpunk 2077 FHD ultra no FSR (external Monitor): Ø78.3 (76.6-79.4) Watt; Power Efficiency - Cyberpunk 2077 ultra: MacBook Pro 14 M5 Pro OLED 0.7 fps per Watt (M5 Pro 20-core GPU page, given to one decimal); the review's own 1080p Ultra (FSR off) result is 59.1 fps"},
+   "games": [
+     {"game": "bg3", "fps": 74.8, "src": "nbc_m5pro_gpu", "label": "Baldur's Gate 3, ultra 1920x1080: 74.8 fps (MacBook Pro 14 M5 Pro OLED)"},
+     {"game": "acs", "fps": 28, "src": "nbc_m5pro_gpu", "label": "Assassin's Creed Shadows, ultra 1920x1080: 28 fps (MacBook Pro 14 M5 Pro OLED)"}],
+   "cpubench": [
+     {"w": "cpu-all", "bm": "Geekbench 6", "value": 29359, "test": "Geekbench 6.7 multi-core", "src": "nbc_mbp14_oled"},
+     {"w": "cpu-one", "bm": "Geekbench 6", "value": 4300, "test": "Geekbench 6.7 single-core", "src": "nbc_mbp14_oled"},
+     {"w": "cpu-all", "bm": "Cinebench 2026", "value": 8577, "test": "Cinebench 2026 multi-core", "src": "nbc_mbp14_oled"},
+     {"w": "cpu-one", "bm": "Cinebench 2026", "value": 728, "test": "Cinebench 2026 single-core", "src": "nbc_mbp14_oled"}],
+   "note": "Notebookcheck found the input capped at 96 W even with the 140 W adapter (load maximum 96.4 W; the battery drains about 15% an hour at full CPU load and high brightness in High Performance mode). The Cinebench all-core run averaged 85.2 W but peaked at the cap, so the battery may have covered short peaks and the all-core efficiency may be slightly overstated; the Cyberpunk run (78.3 W) stayed below the cap. Tested in the default Auto profile (2,243 Cinebench 2024 points; High Power gave 2,225).",
+   "apple": {"kind": "laptop", "idle_display_on_w": 4.42, "sleep_w": 0.33, "off_w": 0.13, "adapter_w": 96, "battery_wh": 72.6, "v230": {"off": 0.16, "sleep": 0.37, "idle_display_on": 4.16},
+     "url_power": "https://www.apple.com/environment/pdf/products/notebooks/MacBook_Pro_with_PROLED_XDR_Display_PER_Oct2026.pdf", "url_specs": "https://support.apple.com/en-us/148301",
+     "notes": "PER: table \"Power consumption for MacBook Pro with PROLED XDR Display 14-inch\", tested with the 70W Power Adapter; 115 V column (100 V: idle 4.15 W, sleep 0.32 W, off 0.12 W). One table covers every M5 Pro and M5 Max configuration of the 14-inch. Tech specs: 72.6-watt-hour battery; the 18-core M5 Pro and the M5 Max ship with the 96W Power Adapter (the 15-core M5 Pro with the 70W)."}}
+ ],
+ "specpower": [
+  {"vendor": "AMD", "chip": "EPYC 9976", "device": "xFusion FusionServer 2158H V9", "sd": "2158H V9", "sockets": 1, "cores": 256, "memory_gb": 512,
+   "x": 36537389, "p_wall_w": 579, "ops_per_w_100": 63061, "overall_ssj_ops_per_w": 50020, "idle_w": 111,
+   "test_date": "2026-11-01", "published": "2026-12-01",
+   "src_name": "SPEC SPECpower_ssj2008 result (xFusion Digital Technologies), 01592",
+   "url": "https://www.spec.org/power_ssj2008/results/res2026q4/power_ssj2008-20261102-01592.html",
+   "notes": "AMD EPYC 9976, 256 cores, 2.55 GHz, 1 GB L3, 1 chip; 512 GB as 16 x 32 GB PC5-8000B-R; one 1,600 W supply; 2U; Windows Server 2025 Datacenter, Oracle HotSpot 17; BIOS in Efficiency mode with Core Performance Boost disabled. Tested 1 November 2026, published 1 December 2026, the only SPECpower_ssj2008 result published since the page's November research."}
+ ],
+ "not_found": [
+  {"item": "M5 Ultra Mac Studio wall power (Cinebench, games, Blender, LLM)", "why": "Still none in a named test as of 2026-12-21. Pokde.net's review (23 November 2026, https://pokde.net/review/mac-studio-m5-ultra-review) gives GPU power from powermetrics (a chip reading, 37 to 41 W typical in 4-bit LLM runs), not wall power; its Cinebench 2024 multi-core score (3,073) is a third below Notebookcheck's 4,630 and is not used. Tokenstead's 214 W 'independent wall-meter' figure (August 2026) names no tester or workload. MacStories' review gives power only for an RTX 5090 PC."},
+  {"item": "M5 Ultra games at the page's settings", "why": "No Cyberpunk 2077 1080p Ultra, Baldur's Gate 3 1080p Ultra or AC Shadows 1080p Ultra High run found; Notebookcheck's M5 Ultra page still has no game results."},
+  {"item": "M5 Max Mac Studio wall power", "why": "No Notebookcheck review of the 2026 Mac Studio; the other reviews found quote smart-plug readings in mixed or unnamed workloads, not with a benchmark score on this page, so nothing pairs speed with power. Its points stay model estimates."},
+  {"item": "Asus ProArt P14 (NVIDIA N1X) and HP OmniBook Ultra 16 (N1X)", "why": "Notebookcheck's ProArt P14 review (https://www.notebookcheck.net/Excellent-multimedia-laptop-with-RTX-Spark-Asus-ProArt-P14-Review.1442004.0.html) gives only idle and load (98.4 / 136 W) wall power, no Cinebench or Cyberpunk external-monitor reading; the OmniBook Ultra 16 appears only as a comparison entry."},
+  {"item": "N1X (RTX Spark) Llama 2 7B Q4_0", "why": "Neither the CUDA scoreboard (discussion #15013, comments to 14 December 2026) nor the Vulkan scoreboard (#10879) has an N1X or RTX Spark row; no review quotes llama-bench on that model."},
+  {"item": "Desktop RTX 4060 Llama 2 7B Q4_0; Core Ultra 7 155H, 265K, 275HX Llama 2 7B Q4_0", "why": "No new scoreboard row or post found; the Vulkan scoreboard still has only the unnamed 'Intel Core Ultra 100/200/300 Series' rows and the RTX 4060 Mobile."},
+  {"item": "Graviton or Grace with wall power; Ampere Blender with wall power", "why": "Nothing new found: Phoronix reports no access to Graviton4 power sensors, the Grace figures found are NVIDIA's own module-power or projection numbers, and Ampere Blender results remain Phoronix render times with sensor power."},
+  {"item": "Jeff Geerling", "why": "No new metered Apple or comparison run: the top500-benchmark table's newest entry is still the Dell XPS 13 (issue #102), and the ai-benchmarks issues since November are macOS on a Raspberry Pi with AMD cards (#56, #58) and an unmetered MacBook Neo Llama 3.2 3B run (#55, no power)."},
+  {"item": "EPYC 9976 Blender CPU median", "why": "Not added: the Blender Open Data medians are being re-read on another branch, and the page borrows SPECpower power for a Blender row only once that chip's median is read from the snapshot."},
+  {"item": "iMac M6 (2026)", "why": "Notebookcheck has reviewed it, but iMacs are excluded because their wall power includes the built-in display."}
+ ]
+}
