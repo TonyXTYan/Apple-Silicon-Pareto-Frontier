@@ -1,6 +1,6 @@
 """Mid-size oMLX sets: each Collection-menu entry isolates its set, oMLX points are speed measured / power estimated with the chip's
 Llama 2 7B power, the gpt-oss entry also shows the llama.cpp #15396 set and the metered gpt-oss runs, oMLX gpt-oss shares one
-frontier with them, the other mid-size sets stay out of the default every-model view, and the new metered M3 Ultra / M4 Pro rows are there."""
+frontier with them, the other mid-size sets (Qwen4 35B-A3B among them, 17 chips) stay out of the default every-model view, and the new metered M3 Ultra / M4 Pro rows are there."""
 import asyncio, os, pathlib
 HERE=pathlib.Path(__file__).resolve().parent
 INDEX=(HERE.parent/'index.html').as_uri()
@@ -19,7 +19,7 @@ async def main():
         print('metered',m)
         if sorted(m)!=sorted([['M3 Ultra','Qwen3 32B',227,'B'],['M3 Ultra','Llama 2 13B',227,'B'],['M4 Pro','Qwen3 32B',40,'C']]): errs.append('metered mid-size rows differ')
         await pg.select_option('#base','M4|Mac mini')
-        for v,n in (('gpt-oss 20B (oMLX)',19),('Qwen3 14B (oMLX)',19),('Qwen3.5 27B (oMLX)',18),('set:omlxl',276)):
+        for v,n in (('gpt-oss 20B (oMLX)',19),('Qwen3 14B (oMLX)',19),('Qwen3.5 27B (oMLX)',18),('set:omlxl',293)):
             await pg.select_option('#lmod',v); await pg.wait_for_timeout(250)
             r=await pg.evaluate("""()=>{const ll={};for(const r of ALL)if(r.w==='llm'&&r.model==='Llama 2 7B Q4_0'&&r.src==='llamacpp')ll[r.chip]=r.p;
               const om=S.pts.filter(p=>/^omlx/.test(p.r.set||''));
@@ -36,6 +36,11 @@ async def main():
                 if r['meas']<2: errs.append('gpt-oss: metered gpt-oss 20B runs missing')
             elif r['lcpp']: errs.append(v+': llama.cpp gpt-oss points leaked')
             if v!='set:omlxl' and not r['rel']: errs.append(v+': no like-for-like M4 baseline')
+        # Qwen4 35B-A3B (added 2026-12-21): an omlxl set under the Qwen maker, one point on each of 17 chips
+        q4=await pg.evaluate("""(()=>{const r=ALL.filter(r=>r.w==='llm'&&r.model==='Qwen4 35B-A3B (oMLX)');
+          return {n:r.length,chips:new Set(r.map(x=>x.chip)).size,sets:[...new Set(r.map(x=>x.set))],mk:[...new Set(r.map(x=>makerOf(x.model)))],pe:r.every(x=>x.pe&&x.est),size:[...new Set(r.map(x=>pcount(x)))]}})()""")
+        print('Qwen4',q4)
+        if q4!={'n':17,'chips':17,'sets':['omlxl'],'mk':['Qwen'],'pe':True,'size':[35]}: errs.append(f'Qwen4 35B-A3B set differs: {q4}')
         # frontier grouping: oMLX, llama.cpp and Geerling's gpt-oss 20B share one key
         await pg.select_option('#base',''); await pg.select_option('#lmod','gpt-oss 20B (oMLX)'); await pg.wait_for_timeout(250)
         k=await pg.evaluate("[...new Set(S.pts.map(p=>(p.r.ow||p.r.w)+'|'+String(vk(p.r)||'').replace(' (oMLX)','')))]")
