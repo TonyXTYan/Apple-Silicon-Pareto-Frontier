@@ -19,7 +19,8 @@ x=256; sxx=math.log(330/180)/2; P=90; s=math.log(103/78)/2; st=math.sqrt(s*s+sxx
 rows.append(dict(base,w='hpl',dev=DEV+' (estimate)',x=x,xlo=180,xhi=330,e=round(e,3),elo=band(e,st)[0],ehi=band(e,st)[1],p=P,plo=78,phi=103,q='E',est=1,pe=1,seen=True,src='i9est',resc=False,
   bench='Roofline estimate, not measured',note='No HPL run on this machine was found. Estimate: 8 cores x 16 double-precision FLOP per cycle (two AVX2 FMA units) x about 2.5 GHz sustained under AVX2 = 320 Gflops peak, at about 80% HPL efficiency = 256 Gflops (180 to 330). Wall power 78 to 103 W, since the 103 W charger caps whole-machine draw under heavy load.'))
 # Blender CPU: Open Data 4.5 median for i9-9880H, power = 0.9-1.1 x Cinebench wall power
-sc,n=127.15,35; x=sc/60; sxx=0.04+0.15/math.sqrt(n); s=math.sqrt((math.log(103/68.4)/2)**2+0.095**2); P=85.2; st=math.sqrt(s*s+sxx*sxx); e=x/P
+sc,n=126.99,36   # Open Data 4.5.0, 2026-12-21 snapshot (was 127.15 over 35 runs)
+x=sc/60; sxx=0.04+0.15/math.sqrt(n); s=math.sqrt((math.log(103/68.4)/2)**2+0.095**2); P=85.2; st=math.sqrt(s*s+sxx*sxx); e=x/P
 rows.append(dict(base,w='bl-cpu',dev=DEV+' (estimate)',x=round(x,3),xlo=round(x*math.exp(-sxx),3),xhi=round(x*math.exp(sxx),3),e=round(e,4),elo=band(e,st)[0],ehi=band(e,st)[1],p=P,plo=round(P*math.exp(-s),1),phi=round(P*math.exp(s),1),
   q='E',est=1,pe=1,seen=True,src='blender',resc=False,bench=f'Blender 4.5 CPU, Open Data median {sc:,.0f} samples/min over {n} runs (all i9-9880H laptops)',
   note='Render speed measured (Blender Open Data, every i9-9880H laptop, Windows included); wall power 0.9 to 1.1 times the Cinebench loop wall power of this MacBook Pro 16.'))

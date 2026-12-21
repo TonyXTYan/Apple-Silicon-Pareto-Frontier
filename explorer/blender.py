@@ -2,18 +2,18 @@ import json, math
 D=json.load(open('data3.json'))
 for r in D['est']:
     if r['w']=='llm' and r.get('src')=='llamacpp': r['pe']=1
-# Blender Open Data, Blender 4.5.0 medians (samples per minute; sum over monster, junkshop, classroom), (score, n)
-CPU={'M1':(95.36,105),'M1 Pro':(177.02,63),'M1 Max':(210.55,50),'M1 Ultra':(433.50,11),'M2':(111.26,63),'M2 Pro':(205.79,40),'M2 Max':(260.61,37),'M2 Ultra':(525.96,11),
-     'M3':(125.56,49),'M3 Pro':(226.36,45),'M3 Max':(401.62,52),'M3 Ultra':(716.44,27),'M4':(223.54,258),'M4 Pro':(343.55,170),'M4 Max':(470.08,134),
-     'M5':(275.07,48),'M5 Pro':(535.63,6),'M5 Max':(604.99,7),'M5 Ultra':(1012.61,1),'M6':(352.91,3)}
+# Blender Open Data, Blender 4.5.0 medians (refreshed from the 2026-12-21 snapshot: M2, M4 Pro, M5, M5 Pro and M5 Max CPU, M4 Pro 20-core and M2 8-core GPU gained runs) (samples per minute; sum over monster, junkshop, classroom), (score, n)
+CPU={'M1':(95.36,105),'M1 Pro':(177.02,63),'M1 Max':(210.55,50),'M1 Ultra':(433.50,11),'M2':(112.07,65),'M2 Pro':(205.79,40),'M2 Max':(260.61,37),'M2 Ultra':(525.96,11),
+     'M3':(125.56,49),'M3 Pro':(226.36,45),'M3 Max':(401.62,52),'M3 Ultra':(716.44,27),'M4':(223.54,258),'M4 Pro':(343.60,171),'M4 Max':(470.08,134),
+     'M5':(274.88,51),'M5 Pro':(535.21,7),'M5 Max':(606.52,8),'M5 Ultra':(1012.61,1),'M6':(352.91,3)}
 GPU={'M1':(8,260.37,27),'M1 Pro':(16,483.45,44),'M1 Max':(32,955.45,50),'M1 Ultra':(64,1656.68,6),'M2':(10,353.39,12),'M2 Pro':(19,901.98,12),'M2 Max':(38,1797.98,25),'M2 Ultra':(76,3407.67,4),
-     'M3':(10,914.80,18),'M3 Pro':(18,1756.38,30),'M3 Max':(40,4263.07,41),'M3 Ultra':(80,7431.22,7),'M4':(10,1080.60,176),'M4 Pro':(20,2568.39,123),'M4 Max':(40,5266.87,124),
+     'M3':(10,914.80,18),'M3 Pro':(18,1756.38,30),'M3 Max':(40,4263.07,41),'M3 Ultra':(80,7431.22,7),'M4':(10,1080.60,176),'M4 Pro':(20,2569.06,124),'M4 Max':(40,5266.87,124),
      'M5':(10,1734.16,33),'M5 Pro':(20,3673.15,3),'M5 Max':(40,7065.02,6),'M5 Ultra':(64,11344.78,1),'M6':(12,2490.43,3)}
-# Per-scene medians, Blender 4.5.0, from the full Open Data snapshot (opendata-latest.zip, 2026-11-21): (runs, monster, junkshop, classroom) in samples/min.
+# Per-scene medians, Blender 4.5.0, from the full Open Data snapshot (opendata-latest.zip, 2026-12-21; was 2026-11-21): (runs, monster, junkshop, classroom) in samples/min.
 # The scene rows reuse the power of the three-scene row; the three-scene score above stays the published per-chip median of the summed score.
 SCENES=('monster','junkshop','classroom')
-SCPU={'M1':(105,61.48,5.1,27.0),'M1 Pro':(63,91.67,48.87,38.84),'M1 Max':(50,101.41,63.84,45.54),'M1 Ultra':(11,208.32,131.29,93.3),'M2':(63,67.82,10.21,31.66),'M2 Pro':(40,97.71,63.73,44.75),'M2 Max':(37,124.9,78.96,56.94),'M2 Ultra':(11,249.85,160.47,115.35),'M3':(49,79.29,14.47,34.42),'M3 Pro':(45,107.69,69.61,49.86),'M3 Max':(52,197.21,119.53,86.13),'M3 Ultra':(27,345.27,214.97,156.59),'M4':(258,109.13,67.82,47.32),'M4 Pro':(170,165.88,103.78,74.74),'M4 Max':(134,227.57,141.43,100.08),'M5':(48,131.58,84.98,58.88),'M5 Pro':(6,261.87,163.23,110.38),'M5 Max':(7,293.65,181.87,129.47),'M5 Ultra':(1,489.05,302.87,220.69),'M6':(3,169.34,107.73,75.62)}
-SGPU={('M1',8):(27,130.22,66.58,65.61),('M1 Pro',16):(44,238.86,127.5,116.22),('M1 Max',32):(50,469.29,260.21,227.48),('M1 Ultra',64):(6,807.46,443.99,405.56),('M2',10):(12,175.61,87.33,87.23),('M2 Pro',19):(12,432.31,248.86,220.93),('M2 Max',38):(25,853.45,514.78,431.78),('M2 Ultra',76):(4,1618.8,969.54,817.53),('M3',10):(18,442.84,222.3,248.45),('M3 Pro',18):(30,887.3,416.44,453.04),('M3 Max',40):(41,2045.02,1127.89,1091.25),('M3 Ultra',80):(7,3632.43,1874.69,1914.41),('M4',10):(176,535.89,244.96,301.7),('M4 Pro',20):(123,1244.42,648.61,673.66),('M4 Max',40):(124,2514.25,1396.7,1346.87),('M5',10):(33,833.38,428.23,475.28),('M5 Pro',20):(3,1739.4,983.25,945.07),('M5 Max',40):(6,3360.99,2013.63,1690.53),('M5 Ultra',64):(1,5393.78,3195.54,2755.45),('M6',12):(3,1209.64,614.88,665.91),('M2',8):(11,150.44,75.8,74.28)}
+SCPU={'M1':(105,61.48,5.1,27.0),'M1 Pro':(63,91.67,48.87,38.84),'M1 Max':(50,101.41,63.84,45.54),'M1 Ultra':(11,208.32,131.29,93.3),'M2':(65,68.04,11.48,31.73),'M2 Pro':(40,97.71,63.73,44.75),'M2 Max':(37,124.9,78.96,56.94),'M2 Ultra':(11,249.85,160.47,115.35),'M3':(49,79.29,14.47,34.42),'M3 Pro':(45,107.69,69.61,49.86),'M3 Max':(52,197.21,119.53,86.13),'M3 Ultra':(27,345.27,214.97,156.59),'M4':(258,109.13,67.82,47.32),'M4 Pro':(171,165.94,103.84,74.76),'M4 Max':(134,227.57,141.43,100.08),'M5':(51,131.55,84.82,58.86),'M5 Pro':(7,260.11,162.73,108.86),'M5 Max':(8,294.75,182.0,129.73),'M5 Ultra':(1,489.05,302.87,220.69),'M6':(3,169.34,107.73,75.62)}
+SGPU={('M1',8):(27,130.22,66.58,65.61),('M1 Pro',16):(44,238.86,127.5,116.22),('M1 Max',32):(50,469.29,260.21,227.48),('M1 Ultra',64):(6,807.46,443.99,405.56),('M2',10):(12,175.61,87.33,87.23),('M2 Pro',19):(12,432.31,248.86,220.93),('M2 Max',38):(25,853.45,514.78,431.78),('M2 Ultra',76):(4,1618.8,969.54,817.53),('M3',10):(18,442.84,222.3,248.45),('M3 Pro',18):(30,887.3,416.44,453.04),('M3 Max',40):(41,2045.02,1127.89,1091.25),('M3 Ultra',80):(7,3632.43,1874.69,1914.41),('M4',10):(176,535.89,244.96,301.7),('M4 Pro',20):(124,1244.75,648.89,673.72),('M4 Max',40):(124,2514.25,1396.7,1346.87),('M5',10):(33,833.38,428.23,475.28),('M5 Pro',20):(3,1739.4,983.25,945.07),('M5 Max',40):(6,3360.99,2013.63,1690.53),('M5 Ultra',64):(1,5393.78,3195.54,2755.45),('M6',12):(3,1209.64,614.88,665.91),('M2',8):(12,150.56,75.59,74.33)}
 FEW=3   # medians over this many runs or fewer are flagged as weaker measurements (q='B')
 TIER=lambda c:'Ultra' if 'Ultra' in c else 'Max' if 'Max' in c else 'Pro' if 'Pro' in c else 'base'
 ck=lambda c:c.rsplit(' ',1)[0] if c.endswith('c') and c.split()[-1][:-1].isdigit() else c
@@ -60,7 +60,7 @@ for c,(gc,sc,n) in GPU.items():
     elif c in ge:
         g=ge[c]; G=g['p']; slg=math.log(g['ehi']/g['elo'])/2; dev,form=g['dev'].replace(' (estimate)',''),g['form']; how=f"model's estimated GPU-load wall power ({G:.0f} W, itself uncertain by about {100*(math.exp(slg)-1):.0f}%)"
     else: continue
-    if '8-core GPU' in dev: gc,sc,n=8,297.36,11
+    if '8-core GPU' in dev: gc,sc,n=8,299.37,12   # 2026-12-21 snapshot (was 297.36 over 11 runs)
     pw=f'wall power estimated as 0.45 to 0.95 (central 0.65) times the {how}. Cycles on Metal lights the GPU but leaves the CPU nearly idle, whereas the game loads both: Eclectic Light measured about 20 W of GPU power on an M4 Pro Mac mini running the Blender monster scene, against roughly 50 to 60 W of chip power in games. That one reading is the only calibration, hence the wide factor.'
     rows.append(mk('bl-gpu',c,dev,form,sc/60,F*G,slg,sF,sx(n),f'Blender 4.5 Metal, {gc}-core GPU, Open Data median {sc:,.0f} samples/min over {n} run'+('s' if n>1 else ''),
         f'Render speed measured (Blender Open Data median, {gc}-core GPU); '+pw,n))

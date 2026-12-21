@@ -1,6 +1,6 @@
 """-> data11.json  Small-model LLM sets from the oMLX Community Benchmarks (omlx_rows.json): Llama 3.2 3B and 1B 4-bit on
 every chip, plus four Qwen sets with ten chips or more (Qwen3 1.7B 8-bit, 13 chips but 12 of them
-single runs, is left out). Speeds are crowd-sourced medians (tok_s_robust); no power was
+single runs, is left out) and, since the 2026-12-21 re-scrape, Phi-4-mini 3.8B 4-bit (12 chips; 8 before, when it was left out). Speeds are crowd-sourced medians (tok_s_robust); no power was
 measured, so each chip reuses its Llama 2 7B decode-power estimate, widened by 10%, as llm2.py does for the sweeps."""
 import json, math
 D=json.load(open('data10.json')); O=json.load(open('omlx_rows.json'))['sets']
@@ -10,7 +10,8 @@ GC={r['chip']:int(r['bench'].split(', ')[1].split('-core')[0]) for r in ll.value
 SETS={('Llama 3.2 3B Instruct','MLX 4bit'):('Llama 3.2 3B 4-bit (oMLX)','omlx','omlx_l3b'),('Llama 3.2 1B Instruct','MLX 4bit'):('Llama 3.2 1B 4-bit (oMLX)','omlx','omlx_l1b'),
       ('Qwen2.5 0.5B Instruct','MLX 4bit'):('Qwen2.5 0.5B 4-bit (oMLX)','omlxq','omlx_q25_05'),('Qwen3 0.6B','MLX 4bit'):('Qwen3 0.6B 4-bit (oMLX)','omlxq','omlx_q3_06'),
       ('Qwen3 1.7B','MLX 4bit'):('Qwen3 1.7B 4-bit (oMLX)','omlxq','omlx_q3_17'),
-      ('Qwen2.5 3B Instruct','MLX 4bit'):('Qwen2.5 3B 4-bit (oMLX)','omlxq','omlx_q25_3')}
+      ('Qwen2.5 3B Instruct','MLX 4bit'):('Qwen2.5 3B 4-bit (oMLX)','omlxq','omlx_q25_3'),
+      ('Phi-4-mini-instruct','MLX 4bit'):('Phi-4-mini 3.8B 4-bit (oMLX)','omlxq','omlx_phi4mini')}   # added 2026-12-21: 12 chips in the re-scrape (8 before)
 EXTRA_P=0.10                       # extra log spread on power for borrowing it from the 7B run
 sx=lambda n:0.04+0.15/math.sqrt(n) # speed spread of a crowd-sourced median of n runs (as for Blender Open Data medians)
 VERSION={('omlx','M5 Pro'):'The 16-core GPU bin is faster here (151.4 tok/s, 6 runs) than this 20-core bin; part of that inversion is oMLX versions: 20-core runs on v0.4.4 scored 131 to 149, on v0.5.8 and later 122 to 128.'}

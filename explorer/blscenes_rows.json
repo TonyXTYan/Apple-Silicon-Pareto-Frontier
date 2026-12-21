@@ -1,5 +1,5 @@
 {
- "source": "Blender Open Data snapshot opendata-latest.zip (CC0), file opendata-2026-11-21-000000+0000.jsonl, read 2026-11-21",
+ "source": "Blender Open Data snapshot opendata-latest.zip (CC0), file opendata-2026-12-21-000000+0000.jsonl, read 2026-12-21",
  "method": "For each three-scene Blender row of a comparison or server chip, the runs that give it were selected again with the same Blender version, compute type, device name and filters (a run is one submission with all three scenes on that device). sum_spm is the median over runs of monster+junkshop+classroom, which reproduces the existing three-scene point; scenes_median_spm is the median of each scene over the same runs. A median of sums is not the sum of medians, so blscenes.py scales the three scene medians by sum_spm/(their sum).",
  "rows": [
   {
@@ -12,20 +12,20 @@
    "device": "Intel Core i9-9880H CPU @ 2.30GHz",
    "filter": "also spelt \"Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz\"",
    "system": "Darwin and Windows",
-   "n": 35,
-   "sum_spm": 127.15,
+   "n": 36,
+   "sum_spm": 126.99,
    "min_spm": 58.3,
    "max_spm": 140.95,
    "scenes_median_spm": {
-    "monster": 60.79,
-    "junkshop": 39.36,
-    "classroom": 28.16
+    "monster": 60.36,
+    "junkshop": 39.32,
+    "classroom": 27.55
    },
    "dates": [
     "2025-07-18",
-    "2026-10-19"
+    "2026-12-01"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -51,7 +51,7 @@
     "2025-07-30",
     "2026-03-09"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -77,7 +77,7 @@
     "2025-07-17",
     "2026-03-09"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -103,7 +103,7 @@
     "2025-07-18",
     "2026-03-03"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -129,7 +129,7 @@
     "2025-07-23",
     "2026-03-04"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -155,7 +155,7 @@
     "2025-07-17",
     "2026-05-24"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -181,7 +181,7 @@
     "2026-01-20",
     "2026-03-01"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -207,7 +207,7 @@
     "2025-07-17",
     "2026-06-13"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -234,7 +234,7 @@
     "2026-06-04"
    ],
    "n_sum_row": 279,
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -260,7 +260,7 @@
     "2025-07-26",
     "2026-03-10"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -286,7 +286,7 @@
     "2025-07-29",
     "2026-03-11"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -312,7 +312,7 @@
     "2025-07-20",
     "2026-03-04"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -338,7 +338,7 @@
     "2025-07-17",
     "2026-03-22"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -364,7 +364,7 @@
     "2026-01-20",
     "2026-10-07"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -377,20 +377,20 @@
    "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
    "filter": "",
    "system": "Linux and Windows",
-   "n": 154,
-   "sum_spm": 7887.03,
+   "n": 156,
+   "sum_spm": 7880.14,
    "min_spm": 1817.89,
    "max_spm": 8850.52,
    "scenes_median_spm": {
-    "monster": 3836.75,
-    "junkshop": 2094.72,
-    "classroom": 1962.15
+    "monster": 3835.82,
+    "junkshop": 2093.23,
+    "classroom": 1958.78
    },
    "dates": [
     "2025-07-17",
-    "2026-11-09"
+    "2026-11-26"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -416,7 +416,7 @@
     "2025-07-17",
     "2026-10-15"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -442,7 +442,7 @@
     "2025-07-28",
     "2026-02-23"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -468,7 +468,7 @@
     "2025-07-17",
     "2026-08-25"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -494,7 +494,7 @@
     "2026-10-23",
     "2026-10-23"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -520,7 +520,7 @@
     "2025-07-25",
     "2025-07-25"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -546,7 +546,7 @@
     "2025-08-11",
     "2025-08-11"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -572,7 +572,7 @@
     "2026-01-16",
     "2026-03-04"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -598,7 +598,7 @@
     "2025-09-09",
     "2025-11-25"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -624,7 +624,7 @@
     "2025-09-21",
     "2025-10-31"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -650,7 +650,7 @@
     "2025-09-19",
     "2025-09-19"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -676,7 +676,7 @@
     "2026-03-05",
     "2026-03-05"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -702,7 +702,7 @@
     "2026-10-13",
     "2026-11-10"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -728,7 +728,7 @@
     "2026-08-19",
     "2026-11-04"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -754,7 +754,7 @@
     "2025-07-17",
     "2026-07-20"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -767,20 +767,20 @@
    "device": "NVIDIA GeForce RTX 5090",
    "filter": "",
    "system": "Linux and Windows",
-   "n": 1555,
-   "sum_spm": 14965.98,
+   "n": 1556,
+   "sum_spm": 14966.13,
    "min_spm": 7044.96,
    "max_spm": 17876.97,
    "scenes_median_spm": {
-    "monster": 7310.95,
-    "junkshop": 3932.82,
-    "classroom": 3721.85
+    "monster": 7311.06,
+    "junkshop": 3933.04,
+    "classroom": 3721.94
    },
    "dates": [
     "2025-07-17",
-    "2026-10-15"
+    "2026-11-22"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -793,20 +793,20 @@
    "device": "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)",
    "filter": "",
    "system": "Windows",
-   "n": 9,
-   "sum_spm": 4075.67,
+   "n": 17,
+   "sum_spm": 4161.47,
    "min_spm": 2239.65,
    "max_spm": 4426.66,
    "scenes_median_spm": {
-    "monster": 1659.7,
+    "monster": 1696.64,
     "junkshop": 1276.33,
-    "classroom": 1158.94
+    "classroom": 1178.54
    },
    "dates": [
     "2026-11-12",
-    "2026-11-20"
+    "2026-12-19"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   },
   {
@@ -832,7 +832,7 @@
     "2026-11-04",
     "2026-11-04"
    ],
-   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-11-21), per-run scene results",
+   "src_name": "Blender Open Data snapshot (opendata-latest.zip, 2026-12-21), per-run scene results",
    "url": "https://opendata.blender.org/snapshots/opendata-latest.zip"
   }
  ],
