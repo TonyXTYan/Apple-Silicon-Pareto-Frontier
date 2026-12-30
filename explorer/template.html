@@ -653,6 +653,7 @@ const weak=r=>r.q!=='A'&&(!r.est||r.q!=='E');
 const glab=r=>r.ow?WL[r.ow].short:r.lib?(S.lset?'':SETAB[r.set]+' ')+r.lib:WL[S.w].pool?WL[r.w].short:((r.model||'').replace(' (oMLX)','')||(r.game?GAB[r.game]:''));
 function xref(w){const r=ALL.find(r=>r.w===w&&r.chip==='M4'&&devName(r)==='Mac mini'&&(w!=='llm'||r.model==='Llama 2 7B Q4_0')&&(w!=='gpu'||r.game===CP)&&!r.scene);return r?r.x:1}
 const absAll=()=>S.w==='all'&&!curBase();
+const powerView=()=>S.pv==='pow'&&!absAll()&&!WL[S.w].combined;
 function derive(){const abs=!curBase(),b=curBase(),out=[];const q=(v,d)=>v==null?undefined:v/d;
   if(abs){for(const w of WS5){const xr=xref(w);for(const r of ALL.filter(r=>r.w===w&&!r.set&&!r.scene&&!r.bm&&!r.srv&&(w!=='gpu'||r.game===CP)&&(S.est||!r.est||r.pe))){let d=DER.get(r);if(!d){d={o:r};DER.set(r,d)}
     Object.assign(d,{w:'all',ow:w,chip:r.chip,dev:r.dev,model:r.model,game:r.game,mode:r.mode,tier:r.tier,form:r.form,ck:r.ck,gen:r.gen,q:r.q,est:r.est,resc:r.resc,ex:r.ex,seen:r.seen,clip:r.clip,note:r.note,src:r.src,bench:r.bench,
@@ -679,6 +680,8 @@ function baseRow(w,b,model,allowEst){if(!b)return null;const ae=allowEst==null?S
   if(!c.length)return null;const exact=c.filter(r=>(!r.est||((w==='gpu'||r.bm||r.brw)&&r.pe))&&b.dev&&devName(r)===b.dev);if(exact.length)return exact[0];
   const meas=c.filter(r=>!r.est);return (meas.length?meas:c).sort((a,b2)=>b2.e-a.e)[0]}
 function relOf(r){const b=baseRow(r.w,curBase(),vk(r));return b?{v:r.e/b.e,b}:null}
+/* Same model matching as relOf, once per visible model rather than per machine. */
+const llmMatches=(rows,b)=>!!b&&[...new Set(rows.map(vk))].some(model=>!!baseRow('llm',b,model));
 function perGame(){if(S.w!=='gpu'||S.lgame)return null;const b=curBase();if(!b)return null;const g={};let any=false;
   for(const r of ALL)if(r.w==='gpu'&&r.game&&!(r.game in g)){const br=baseRow('gpu',b,r.game);g[r.game]=br?1/br.e:0;any=any||!!br}return any?g:null}
 /* the baseline's rows in the current tab, one per pooled workload */
@@ -787,15 +790,16 @@ function render(){
   const A=S.anim&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&S.pts&&S.pts.length?snapChart():null;S.anim=false;
   {const og=$('chart').querySelector('.aghost');if(og)og.remove()}
   const w=WL[S.w], kg=perGame(), rows=visible().filter(r=>!kg||kg[r.game]), ax=axisRel(), svg=$('chart');baseTitle();
+  if(S.w==='llm')llmBaselineNote(rows);
   while(svg.childNodes.length>1)svg.removeChild(svg.lastChild);
-  $('charttitle').textContent=w.tab+(S.pv==='pow'&&!absAll()&&!w.combined?': speed against wall power for ':': work per joule against throughput for ')+rows.length+' machines'+(rows.length?'. Highest work per joule: '+name(rows.reduce((a,b)=>b.e>a.e?b:a))+'.':'');
+  $('charttitle').textContent=w.tab+(powerView()?': speed against wall power for ':': work per joule against throughput for ')+rows.length+' machines'+(rows.length?'. Highest work per joule: '+name(rows.reduce((a,b)=>b.e>a.e?b:a))+'.':'');
   const FS=$('wrap').classList.contains('fs'),W=Math.max(260,$('wrap').clientWidth-(FS?20:12)), H=FS?Math.max(360,window.innerHeight-24-$('wrap').querySelector('.ctop').offsetHeight):Math.round(Math.max(400,Math.min(660,W*.6)));
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
   $('empty').hidden=rows.length>0;S.pts=[];
   if(!rows.length){$('empty').textContent='No machines match these filters. Turn an option back on, or use Show all.';return}
   const AB=absAll(),AW0=AB?WS5.filter(k=>rows.some(r=>r.ow===k)):[],AW=AB&&(!S.allScales||W-(24+AW0.length*(W<560?46:62))<520)?[AW0.includes(S.scaleHover)?S.scaleHover:AW0.includes(S.scaleW)?S.scaleW:AW0[0]].filter(Boolean):AW0,colW=W<560?46:62,rowH=17;
   svg.classList.toggle('nar',W<560);
-  const PV=S.pv==='pow'&&!AB&&!w.combined;svg.classList.toggle('pv',PV);{const b=$('pvb');if(b){const off=AB||!!w.combined;b.classList.toggle('off',off);b.querySelectorAll('[data-pv]').forEach(x=>{x.disabled=off;x.setAttribute('aria-checked',(x.dataset.pv==='pow')===PV)})}}
+  const PV=powerView();svg.classList.toggle('pv',PV);{const b=$('pvb');if(b){const off=AB||!!w.combined;b.classList.toggle('off',off);b.querySelectorAll('[data-pv]').forEach(x=>{x.disabled=off;x.setAttribute('aria-checked',(x.dataset.pv==='pow')===PV)})}}
   const narrow0=W<560, m={l:AB?(AW.length<AW0.length?(narrow0?50:66):24+AW.length*colW):(narrow0?50:66),r:narrow0?14:24,t:AB?(AW.length<AW0.length?20:56):20,b:AB?(AW.length<AW0.length?40:34+AW.length*rowH):(narrow0?42:48)}, k=PV?1:ax?ax.k:1, kr=r=>PV?1:kg?kg[r.game]:k, narrow=narrow0;
   /* PV: power on x, speed on y (top left is better); otherwise speed on x, work per joule on y */
   /* speed is always up (y) outside All workloads: SW puts work per joule across, PV wall power across */
@@ -1160,10 +1164,11 @@ function syncBaseSel(){const s=$('base'),isAll=S.w==='all';s.textContent='';cons
       for(const [k,r] of machines)if(r.ck===c)og.appendChild(h('option',{value:k},c+' '+devName(r)+(r.brw?' (estimated)':'')))}s.appendChild(og)}
   const b=S.base;s.value=b?(ck(b.chip)+'|'+(b.dev||'')):'';if(s.value===''&&b){s.appendChild(h('option',{value:ck(b.chip)+'|'+(b.dev||'')},b.chip));s.value=ck(b.chip)+'|'+(b.dev||'')}baseTitle()}
 /* the plot title reads 'Relative to X' only where the axes really are ratios to X */
-function baseTitle(){const s=$('base'),o=s.options[s.selectedIndex],w=WL[S.w],x=$('basex');$('basev').textContent=o?o.text:'';
-  const br=S.base&&tabBase(S.base).find(r=>visible().includes(r))||S.base&&tabBase(S.base)[0],rel=!!S.base&&(w.combined||!!perGame()||(!w.absAxis&&!!br));
+function baseTitle(rows=visible()){const s=$('base'),o=s.options[s.selectedIndex],w=WL[S.w],x=$('basex');$('basev').textContent=o?o.text:'';
+  const br=S.base&&tabBase(S.base).find(r=>rows.includes(r))||S.base&&tabBase(S.base)[0],rel=!!S.base&&!powerView()&&(w.combined||!!perGame()||(!w.absAxis&&!!br));
   $('basel').textContent=rel?'Relative to':'Baseline';x.hidden=!S.base||rel;if(x.hidden)return;
-  x.textContent=!br?(S.w==='llm'&&tsub()?'no reading in this model set':isCpu(S.w)&&S.lbm!==CB24?'no reading in this benchmark':'no reading on this workload')+'; axes in absolute units':!visible().includes(br)?(S.w==='llm'&&(S.lmod||S.lmods.size<MODELS.length)?'not in this model set':S.w==='gpu'&&S.lgame?'not in this game':isCpu(S.w)&&S.lbm!==CB24?'not in this benchmark':S.w==='blender'&&S.ldev?'not on this device':S.w==='hpl'?'not in this set':'hidden by the current filters')+'; axes in absolute units':'ringed on the plot; these axes stay in absolute units'}
+  if(S.w==='llm'&&(!br||!rows.includes(br))&&llmMatches(rows,S.base)){x.textContent='model-matched comparisons in the table; axes in absolute units';return;}
+  x.textContent=!br?(S.w==='llm'&&tsub()?'no reading in this model set':isCpu(S.w)&&S.lbm!==CB24?'no reading in this benchmark':'no reading on this workload')+'; axes in absolute units':!rows.includes(br)?(S.w==='llm'&&(S.lmod||S.lmods.size<MODELS.length)?'not in this model set':S.w==='gpu'&&S.lgame?'not in this game':isCpu(S.w)&&S.lbm!==CB24?'not in this benchmark':S.w==='blender'&&S.ldev?'not on this device':S.w==='hpl'?'not in this set':'hidden by the current filters')+'; axes in absolute units':'ringed on the plot; these axes stay in absolute units'}
 $('base').addEventListener('change',e=>{const v=e.target.value;S.userBase=true;if(!v)S.base=null;else{const [c,d]=v.split('|');S.base={chip:c,dev:d||null}}S.preview=null;S.anim=true;all()});
 
 /* ---------- matrix ---------- */
@@ -1375,9 +1380,13 @@ function syncScales(){const box=$('scalew');box.hidden=!absAll();if(box.hidden)r
       b.addEventListener('click',()=>{S.scaleW=k;S.scaleHover=null;S.hl=null;syncScales();render()});box.appendChild(b)}
     const t=h('label',{class:'sw',for:'allsc'});const cb=h('input',{type:'checkbox',id:'allsc'});cb.addEventListener('change',()=>{S.allScales=cb.checked;render()});t.appendChild(cb);t.appendChild(document.createTextNode(' Show every scale'));box.appendChild(t)}
   const cur=S.scaleW&&WS5.includes(S.scaleW)?S.scaleW:WS5[0];box.querySelectorAll('[data-sw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sw===cur))}
+/* LLM ratios use a baseline running each visible row's model. Recompute
+   with the plot on filter changes, not the matrix's Llama 2 7B reference. */
+function llmBaselineNote(rows){const b=S.base;$('wnote').textContent=WL.llm.note;
+  if(b&&rows.length&&!llmMatches(rows,b))$('wnote').textContent+=' Not shown against '+b.chip+': no reading for the visible models. Pick another baseline or None to see them.'}
 function all(){if(S.w==='cpu-one'&&S.lbm===SPEC)S.lbm=CB24;srvBase();const w=WL[S.w];syncBaseSel();syncScales();$('lmodw').hidden=$('lmodsw').hidden=S.w!=='llm';$('lgamew').hidden=S.w!=='gpu';$('lbmw').hidden=!isCpu(S.w);$('lscenew').hidden=$('ldevw').hidden=S.w!=='blender';$('lsetw').hidden=S.w!=='hpl';$('lmod').value=S.lmod||'';$('lsizew').hidden=S.w!=='llm';if(S.w==='llm')syncSizes();syncFilters();const cb=curBase();
   $('finding').textContent=S.w==='all'&&cb?'Every workload as a ratio to the '+cb.chip+(cb.dev?' '+cb.dev:'')+' on the same workload: right is faster, up is more work per joule, and each diagonal is a constant ratio of wall power. Against the last Intel MacBook Pro 16, Apple Silicon does roughly 2 to 7 times the CPU work per joule, 3 to 8 times on one thread and 5 to 11 times on LLM generation, while running from about as fast to roughly 25 times faster. Hover a point to draw lines to the same chip on its other workloads; choose None as the baseline for absolute units with one scale per workload.':w.finding;$('wnote').textContent=w.note;
-  {const b=curBase();if(b){const miss=(S.w==='all'?WS5:S.w==='hpl'?['hpl','blas'].filter(k=>k==='hpl'?S.lsets.has('hpl'):SETS.some(x=>x!=='hpl'&&S.lsets.has(x))):tabWs()).filter(k=>k==='blas'?!pool('blas').some(r=>r.ck===ck(b.chip)&&S.lsets.has(r.set)):!baseRow(k,b,k==='llm'?'Llama 2 7B Q4_0':S.w===k||WL[S.w].pool?tsub():null));if(miss.length)$('wnote').textContent+=' Not shown against '+b.chip+': '+miss.map(k=>S.w==='hpl'?(k==='hpl'?'HPL':SETS.filter(x=>x!=='hpl'&&S.lsets.has(x)).length===1?'this GEMM set':'the GEMM sets'):WL[k].tab).join(', ')+', which have no reading for it. '+(isSpec()?'SPECpower_ssj2008 has server results only: pick a server baseline or None to see them.':'Pick an Apple baseline or None to see them.')}}
+  {const b=curBase();if(b&&S.w!=='llm'){const miss=(S.w==='all'?WS5:S.w==='hpl'?['hpl','blas'].filter(k=>k==='hpl'?S.lsets.has('hpl'):SETS.some(x=>x!=='hpl'&&S.lsets.has(x))):tabWs()).filter(k=>k==='blas'?!pool('blas').some(r=>r.ck===ck(b.chip)&&S.lsets.has(r.set)):k==='llm'?!pool('all').some(r=>r.ow==='llm'):!baseRow(k,b,S.w===k||WL[S.w].pool?tsub():null));if(miss.length)$('wnote').textContent+=' Not shown against '+b.chip+': '+miss.map(k=>S.w==='hpl'?(k==='hpl'?'HPL':SETS.filter(x=>x!=='hpl'&&S.lsets.has(x)).length===1?'this GEMM set':'the GEMM sets'):WL[k].tab).join(', ')+', which have no reading for it. '+(isSpec()?'SPECpower_ssj2008 has server results only: pick a server baseline or None to see them.':'Pick an Apple baseline or None to see them.')}}
   document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.w===S.w;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
     if(on){$('panel').setAttribute('aria-labelledby',t.id);const s=$('tabs');if(t.offsetLeft<s.scrollLeft||t.offsetLeft+t.offsetWidth>s.scrollLeft+s.clientWidth)s.scrollLeft=t.offsetLeft-(t.offsetLeft<s.scrollLeft?16:s.clientWidth-t.offsetWidth-48)}});
   if(S.pin&&(!inTab(S.pin)||(!S.est&&S.pin.est&&!S.pin.pe)))S.pin=null;render();readout();table();legend();matrix()}

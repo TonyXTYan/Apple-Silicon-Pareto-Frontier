@@ -46,6 +46,12 @@ async def main():
             assert await page.evaluate("visible().filter(r=>relOf(r)).length") == 0
             if "no reading" not in await page.locator("#wnote").inner_text():
                 errors.append(f"{width}: no-match explanation absent for popular models")
+            # A matrix hover previews another baseline for the plot but does
+            # not rebuild the table. The table's explanatory note stays tied
+            # to the selected baseline, not this temporary preview.
+            await page.evaluate("S.preview={chip:'M4',dev:null};render()")
+            assert "no reading" in await page.locator("#wnote").inner_text()
+            await page.evaluate("S.preview=null;render()")
             await page.select_option("#lmod", "")
             await page.locator('.mkp:has([data-maker="DeepSeek"]) .mkx').click()
             await page.locator('[data-model="DeepSeek R1 671B"]').click()
